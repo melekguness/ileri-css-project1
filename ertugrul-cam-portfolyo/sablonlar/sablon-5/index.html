@@ -28,6 +28,7 @@
 <div class="page">
   <header class="hdr" data-header>
     <span class="hdr__name">Prof. Dr. Ertuğrul Çam</span>
+    <span class="hdr__brand"><img src="../../shared/img/logo-128.png" alt="" width="334" height="339"><span>Samsun Üniversitesi</span></span>
     <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç/kapat"><span></span></button>
     <nav id="menu" class="menu" aria-label="Ana menü" data-spy>
       <a href="#hakkinda">Hakkında</a><a href="#kariyer">Akademik Kariyer</a><a href="#arastirma">Araştırma</a>
@@ -48,7 +49,9 @@
       </figure>
       <h1 class="profile__name"><span>Prof. Dr.</span> Ertuğrul Çam</h1>
       <p class="profile__role">Rektör Yardımcısı</p>
-      <p class="profile__unit"><span data-bind="person.faculty"></span><br><span data-bind="person.department"></span><br><span data-bind="person.division"></span></p>
+      <p class="profile__unit"><span class="u" data-bind="person.faculty"></span><br><span class="u" data-bind="person.department"></span><br class="u--div"><span class="u u--div" data-bind="person.division"></span></p>
+      <div class="profile__actions"><a class="btn btn--light" href="#yayinlar">Yayınlar</a><a class="btn btn--ghost" href="#iletisim">İletişim</a></div>
+      <dl class="profile__stats" aria-label="Akademik göstergeler"><div><dt>Atıf</dt><dd data-bind="metrics.scopus.citations"></dd></div><div><dt>h-indeks</dt><dd data-bind="metrics.scopus.hIndex"></dd></div><div><dt>Yayın</dt><dd data-bind="count.allPubs"></dd></div></dl>
 
       <dl class="profile__meta">
         <div><dt>E-posta</dt><dd><a href="mailto:ertugrul.cam@samsun.edu.tr" data-bind="person.email"></a></dd></div>

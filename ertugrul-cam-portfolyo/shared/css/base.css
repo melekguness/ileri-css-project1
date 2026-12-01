@@ -386,7 +386,7 @@
     transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
   .arc__select:hover { border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
   .arc__select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); }
-  @media (max-width: 700px) { .arc__search { flex-basis: 100%; } .arc__field { flex: 1 1 calc(50% - var(--s-2)); } .arc__select { width: 100%; } }
+  @media (max-width: 700px) { .arc__search { flex-basis: 100%; min-width: 0; max-width: 100%; } .arc__bar { min-width: 0; } .arc__field { flex: 1 1 calc(50% - var(--s-2)); } .arc__select { width: 100%; } }
 
   /* ---------- Süzgeç düğmeleri: mobilde tek satır, yatay kaydırma ---------- */
   .chip { transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
@@ -432,4 +432,10 @@
   @media (hover: none) {
     .profile-link:hover, .proj-card:hover, .topic:hover, .quick__grid a:hover, .c:hover, .role-card:hover, .pub:hover { transform: none; box-shadow: none; }
   }
+}
+
+@layer components {
+  /* <picture> sarmalayıcısı yüksekliği çökertmesin (görsel kapsayıcısını doldurabilsin) */
+  picture { display: block; }
+  .hero__photo picture, .profile__photo picture { height: 100%; }
 }

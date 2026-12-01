@@ -122,16 +122,36 @@
     .menu a::after { display: none; }
     .menu .menu__cta { margin: var(--s-3) 0 0; text-align: center; border-bottom: 0; }
   }
+  .hdr__brand, .profile__actions, .profile__stats { display: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.4rem; border-radius: var(--r-sm); font-size: var(--t-sm); font-weight: 600; text-decoration: none; }
+  .btn--light { background: #fff; color: var(--su-blue-800); }
+  .btn--ghost { border: 1px solid rgb(255 255 255 / .5); color: #fff; }
   @media (max-width: 760px) {
-    .profile__inner { grid-template-columns: 104px 1fr; padding: var(--s-4) var(--gutter) var(--s-5); column-gap: var(--s-4); }
-    .profile__name { font-size: 1.3rem; }
-    .profile__role { font-size: var(--t-sm); padding-left: .55rem; }
-    .profile__unit { font-size: var(--t-xs); }
-    .profile__meta { grid-template-columns: 1fr; padding-top: var(--s-3); }
-    .profile__meta > div:nth-child(2) { display: none; }
-    .profile__links { grid-template-columns: 1fr 1fr; gap: 0 var(--s-4); padding-top: var(--s-3); }
-    .profile__links .profile-link { padding: .35rem 0; min-height: 44px; }
+    /* Üst çubuk: kurum işareti; kişi adı hero'da zaten var */
+    .hdr__name { display: none; }
+    .hdr__brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; font: 600 1.02rem var(--f-serif); color: var(--su-blue-800); }
+    .hdr__brand img { width: 34px; height: auto; }
+
+    /* Hero: ortalı, tek sütun, net hiyerarşi */
+    .profile__inner { grid-template-columns: 1fr; grid-template-areas: "photo" "name" "role" "unit" "actions" "stats" "links"; justify-items: center; text-align: center; row-gap: var(--s-3); padding: var(--s-6) var(--gutter) var(--s-6); }
+    .profile__photo { width: 156px; }
+    .profile__photo img { aspect-ratio: 1; border-radius: 50%; object-position: 50% 18%; box-shadow: 0 0 0 4px rgb(255 255 255 / .16), 0 14px 30px -12px rgb(0 0 0 / .5); }
+    .profile__name { margin-top: var(--s-2); font-size: 1.85rem; line-height: 1.1; align-self: auto; }
+    .profile__name span { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .3rem; }
+    .profile__role { align-self: auto; padding: .4rem 1rem; border-left: 0; background: rgb(255 255 255 / .1); border-radius: 999px; font-size: var(--t-sm); letter-spacing: .02em; }
+    .profile__unit { font-size: var(--t-sm); line-height: 1.5; max-width: 30ch; }
+    .u--div { display: none; }
+    .profile__actions { grid-area: actions; display: flex; gap: var(--s-3); width: 100%; margin-top: var(--s-2); }
+    .profile__actions .btn { flex: 1; }
+    .profile__stats { grid-area: stats; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin-top: var(--s-2); padding-block: var(--s-3); border-block: 1px solid rgb(255 255 255 / .14); }
+    .profile__stats > div + div { border-left: 1px solid rgb(255 255 255 / .14); }
+    .profile__stats dt { font-size: var(--t-xs); color: #93a6bf; text-transform: uppercase; letter-spacing: .1em; }
+    .profile__stats dd { font: 600 1.45rem/1.2 var(--f-serif); color: #fff; font-variant-numeric: tabular-nums; }
+    .profile__meta { display: none; }
+    .profile__links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding-top: var(--s-2); border-top: 0; }
+    .profile__links .profile-link { padding: 0 1rem; min-height: 40px; border: 1px solid rgb(255 255 255 / .26); border-radius: 999px; background: rgb(255 255 255 / .05); font-size: var(--t-sm); }
     .profile__links .profile-link__id, .profile__links .profile-link svg { display: none; }
+    .profile__links a.profile-link:hover { background: rgb(255 255 255 / .12); }
     .cols2, .courses-grid, .ed-cols, .cards3 { grid-template-columns: 1fr; }
     .cols2, .ed-cols { gap: var(--s-6); }
     .cols2 > div + div .sub-h { margin-top: 0; }

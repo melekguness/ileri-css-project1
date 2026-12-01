@@ -51,6 +51,14 @@
   </aside>
 
   <main id="icerik" class="main">
+    <section class="idcard" aria-label="Kimlik">
+      <div class="idcard__photo"><picture><source type="image/webp" sizes="104px" srcset="../../shared/img/portre-480.webp 480w, ../../shared/img/portre-800.webp 800w"><img src="../../shared/img/portre-480.jpg" srcset="../../shared/img/portre-480.jpg 480w, ../../shared/img/portre-800.jpg 800w" sizes="104px" alt="Prof. Dr. Ertuğrul Çam" width="1312" height="1199" decoding="async"></picture></div>
+      <p class="idcard__kicker">Prof. Dr.</p>
+      <p class="idcard__name">Ertuğrul Çam</p>
+      <p class="idcard__role">Rektör Yardımcısı</p>
+      <p class="idcard__unit"><span data-bind="person.faculty"></span><br><span data-bind="person.department"></span></p>
+      <ul class="idcard__links" data-render="profiles" data-keys="orcid,scholar,scopus,yok,avesis"></ul>
+    </section>
     <header class="topbar" data-header>
       <div class="topbar__id"><img class="topbar__logo" src="../../shared/img/logo-128.png" alt="Samsun Üniversitesi logosu" width="334" height="339"><h1 class="topbar__h">Akademik Profil</h1></div>
       <p class="topbar__src">Metrik kaynakları: Scopus (<span data-bind="metrics.scopus.updated"></span>) · Web of Science (<span data-bind="metrics.wos.updated"></span>)</p>

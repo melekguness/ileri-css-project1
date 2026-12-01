@@ -47,7 +47,7 @@
   .id-card__stats dt { font-size: var(--t-xs); color: var(--muted); }
   .id-card__stats dd { font: 700 var(--t-xl) var(--f-sans); color: var(--su-blue); }
   @media (max-width: 1000px) { .id-card { grid-template-columns: 150px 1fr; } .id-card__photo { width: 150px; } .id-card__stats { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 600px) { .id-card { grid-template-columns: 1fr; padding: var(--s-5); } .id-card__photo { width: 130px; margin-top: 0; } .id-card__stats { grid-template-columns: 1fr 1fr; } .kv th { width: 7rem; } }
+  @media (max-width: 600px) { .id-card { grid-template-columns: minmax(0, 1fr); padding: var(--s-5); } .id-card > * { min-width: 0; } .kv { width: 100%; table-layout: fixed; } .kv td, .kv th { overflow-wrap: anywhere; } .id-card__photo { width: 130px; margin-top: 0; } .id-card__stats { grid-template-columns: 1fr 1fr; } .kv th { width: 7rem; } }
 
   /* Sekmeler → mobilde yatay kaydırma */
   .tabs { display: flex; gap: .25rem; margin-top: var(--s-6); overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x mandatory; }
