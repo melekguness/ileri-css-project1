@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prof. Dr. Ertuğrul Çam · Samsun Üniversitesi</title>
+  <meta name="description" content="Prof. Dr. Ertuğrul Çam — Samsun Üniversitesi Rektör Yardımcısı. Akademik özgeçmiş, yayınlar, projeler, tez danışmanlığı ve dersler.">
+  <meta name="author" content="Prof. Dr. Ertuğrul Çam">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Samsun Üniversitesi">
+  <meta property="og:title" content="Prof. Dr. Ertuğrul Çam · Samsun Üniversitesi">
+  <meta property="og:description" content="Prof. Dr. Ertuğrul Çam — Samsun Üniversitesi Rektör Yardımcısı. Akademik özgeçmiş, yayınlar, projeler, tez danışmanlığı ve dersler.">
+  <meta property="og:image" content="../../shared/img/portre-800.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#002d55">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../shared/img/logo.png">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="sablon-5" id="top">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile oluşturulur. Tüm bilgileri görüntülemek için lütfen JavaScript’i etkinleştirin.</p></noscript>
+
+<div class="page">
+  <header class="hdr" data-header>
+    <span class="hdr__name">Prof. Dr. Ertuğrul Çam</span>
+    <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç/kapat"><span></span></button>
+    <nav id="menu" class="menu" aria-label="Ana menü" data-spy>
+      <a href="#hakkinda">Hakkında</a><a href="#kariyer">Akademik Kariyer</a><a href="#arastirma">Araştırma</a>
+      <a href="#yayinlar">Yayınlar</a><a href="#projeler">Projeler</a><a href="#tezler">Tez Danışmanlığı</a><a href="#dersler">Dersler</a>
+      <a href="#iletisim" class="menu__cta">İletişim</a>
+    </nav>
+  </header>
+
+  <!-- SOL: SABİT PROFİL PANELİ -->
+  <aside class="profile" aria-label="Profil">
+    <div class="profile__inner">
+      <div class="profile__inst">
+        <img src="../../shared/img/logo-128.png" alt="Samsun Üniversitesi logosu" width="334" height="339">
+        <span>Samsun Üniversitesi</span>
+      </div>
+      <figure class="profile__photo">
+        <picture><source type="image/webp" sizes="(max-width: 760px) 104px, (max-width: 1100px) 150px, 300px" srcset="../../shared/img/portre-480.webp 480w, ../../shared/img/portre-800.webp 800w, ../../shared/img/portre.webp 1312w"><img src="../../shared/img/portre-800.jpg" srcset="../../shared/img/portre-480.jpg 480w, ../../shared/img/portre-800.jpg 800w, ../../shared/img/portre.jpg 1312w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 150px, 300px" alt="Prof. Dr. Ertuğrul Çam" width="1312" height="1199" decoding="async" fetchpriority="high"></picture>
+      </figure>
+      <h1 class="profile__name"><span>Prof. Dr.</span> Ertuğrul Çam</h1>
+      <p class="profile__role">Rektör Yardımcısı</p>
+      <p class="profile__unit"><span data-bind="person.faculty"></span><br><span data-bind="person.department"></span><br><span data-bind="person.division"></span></p>
+
+      <dl class="profile__meta">
+        <div><dt>E-posta</dt><dd><a href="mailto:ertugrul.cam@samsun.edu.tr" data-bind="person.email"></a></dd></div>
+        <div><dt>Araştırma alanları</dt><dd><ul data-render="researchAreas"></ul></dd></div>
+      </dl>
+
+      <ul class="profile__links" data-render="profiles" data-keys="orcid,scholar,scopus,yok,avesis"></ul>
+      <button type="button" class="profile__print" data-print>Özgeçmişi yazdır</button>
+    </div>
+  </aside>
+
+  <main id="icerik">
+    <section id="hakkinda" class="sec">
+      <h2 class="sec__h">Hakkında</h2>
+      <div class="prose" data-render="bio"></div>
+      <table class="metrics">
+        <caption>Atıf göstergeleri</caption>
+        <thead><tr><th scope="col">Veri tabanı</th><th scope="col">Yayın</th><th scope="col">Atıf</th><th scope="col">h-indeks</th><th scope="col">Güncelleme</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Scopus</th><td data-bind="metrics.scopus.publications"></td><td data-bind="metrics.scopus.citations"></td><td data-bind="metrics.scopus.hIndex"></td><td data-bind="metrics.scopus.updated"></td></tr>
+          <tr><th scope="row">Web of Science</th><td data-bind="metrics.wos.publications"></td><td data-bind="metrics.wos.citations"></td><td data-bind="metrics.wos.hIndex"></td><td data-bind="metrics.wos.updated"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="oduller" class="sec">
+      <h2 class="sec__h">Ödüller ve uluslararası deneyim</h2>
+      <div class="cards3">
+        <ul data-render="awards"></ul>
+        <ul data-render="international"></ul>
+      </div>
+    </section>
+
+    <section id="kariyer" class="sec">
+      <h2 class="sec__h">Akademik kariyer</h2>
+      <div class="cols2">
+        <div><h3 class="sub-h">Eğitim</h3><ol data-render="education"></ol></div>
+        <div><h3 class="sub-h">Akademik unvanlar</h3><ol data-render="ranks"></ol></div>
+      </div>
+      <h3 class="sub-h">İdari görevler</h3>
+      <ol class="admin-cols" data-render="admin"></ol>
+    </section>
+
+    <section id="arastirma" class="sec">
+      <h2 class="sec__h">Araştırma konuları</h2>
+      <p class="sec__intro">Yayınların konu başlıklarına göre dağılımı.</p>
+      <ul class="topics" data-render="topics"></ul>
+    </section>
+
+    <section id="yayinlar" class="sec">
+      <h2 class="sec__h">Yayınlar <small data-bind="count.allPubs"></small></h2>
+      <p class="sec__intro"><span data-bind="count.intl"></span> uluslararası ve <span data-bind="count.natl"></span> ulusal hakemli dergi makalesi, <span data-bind="count.conf"></span> bildiri ve <span data-bind="count.book"></span> kitap bölümü.</p>
+      <div data-render="archive" data-page="10"></div>
+    </section>
+
+    <section id="projeler" class="sec">
+      <h2 class="sec__h">Projeler <small data-bind="count.projects"></small></h2>
+      <p class="sec__intro"><span data-bind="count.tubitak"></span> TÜBİTAK projesi dahil olmak üzere EPDK, KOSGEB, Kalkınma Ajansı, SAN-TEZ ve BAP destekli projeler; <span data-bind="count.projectsLed"></span> projede yürütücü.</p>
+      <div data-render="projects" data-filter="true"></div>
+    </section>
+
+    <section id="tezler" class="sec">
+      <h2 class="sec__h">Tez danışmanlığı <small data-bind="count.theses"></small></h2>
+      <div data-render="theses" data-variant="table" data-filter="true"></div>
+    </section>
+
+    <section id="dersler" class="sec">
+      <h2 class="sec__h">Dersler</h2>
+      <ul class="courses-grid" data-render="courses" data-variant="list"></ul>
+      <h2 class="sec__h sec__h--mt">Editörlük</h2>
+      <div class="ed-cols" data-render="editorships"></div>
+    </section>
+  </main>
+
+  <footer id="iletisim" data-render="siteFooter" data-links="#hakkinda:Hakkında,#kariyer:Akademik Kariyer,#arastirma:Araştırma,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tez Danışmanlığı"></footer>
+</div>
+
+<script src="../../shared/data/cv.js"></script>
+<script src="../../shared/js/core.js"></script>
+</body>
+</html>

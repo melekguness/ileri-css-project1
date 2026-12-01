@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akademik Portfolyo — Tasarım Danışmanlığı Raporu · Aşama 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&family=Merriweather:wght@700&family=Open+Sans:wght@400;600;700&family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   RAPOR KABUĞU — kurumsal değişkenler samsun.edu.tr :root'tan
+   ========================================================= */
+@layer reset, tokens, report, mock;
+
+@layer reset {
+  *,*::before,*::after{box-sizing:border-box}
+  body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+}
+
+@layer tokens {
+  :root{
+    /* samsun.edu.tr — resmî CSS değişkenleri (1 Ara 2026 itibarıyla) */
+    --su-blue:#044074;      /* --color-corporate-blue / --color-theme */
+    --su-blue-dark:#002d55; /* --color-theme-dark */
+    --su-green:#1C7373;     /* --color-corporate-green */
+    --su-red:#BB001B;       /* --color-corporate-red */
+    --su-black:#131722;     /* --color-black */
+    --su-bg:#e9eef5;        /* --color-bg */
+    --su-hover:#f1f6fb;     /* --color-hover */
+    --su-orange:#e8611d;    /* --color-orange */
+    --su-vivid:#2962ff;     /* --color-blue */
+
+    --ink:var(--su-black);
+    --muted:#5b6472;
+    --rule:#d9dee6;
+    --paper:#ffffff;
+    --alt:#f5f7fa;
+    --serif:"Source Serif 4", Georgia, serif;
+    --sans:"Inter", system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --wrap:min(1180px, 100% - 2.5rem);
+  }
+}
+
+@layer report {
+  html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font:16px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  .wrap{width:var(--wrap);margin-inline:auto}
+
+  /* Üst gezinme */
+  .topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, #fff 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+  .topnav .wrap{display:flex;gap:1.25rem;align-items:center;height:3.5rem;overflow-x:auto;scrollbar-width:none}
+  .topnav b{font-family:var(--serif);font-weight:700;color:var(--su-blue);white-space:nowrap;margin-right:.5rem}
+  .topnav a{font-size:.82rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+  .topnav a:hover{color:var(--su-blue)}
+
+  /* Kapak */
+  .cover{background:var(--su-blue-dark);color:#fff;padding:5.5rem 0 4rem;position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid rgb(255 255 255 / .08);box-shadow:0 0 0 4rem rgb(255 255 255 / .02),0 0 0 8rem rgb(255 255 255 / .02)}
+  .cover .kicker{font:500 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9fb8d6}
+  .cover h1{font:600 clamp(2.2rem,5vw,3.8rem)/1.08 var(--serif);margin:1rem 0 1.25rem;max-width:18ch;text-wrap:balance}
+  .cover p.lead{max-width:62ch;color:#d4deeb;font-size:1.08rem}
+  .cover .meta{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2.5rem;font-size:.85rem;color:#9fb8d6}
+  .cover .meta b{color:#fff;font-weight:600}
+
+  section.block{padding:4.5rem 0;border-bottom:1px solid var(--rule)}
+  section.block:nth-of-type(even){background:var(--alt)}
+  .sec-head{display:grid;grid-template-columns:4.5rem 1fr;gap:0 1rem;margin-bottom:2.25rem}
+  .sec-head .no{font:500 .8rem var(--mono);color:var(--su-red);padding-top:.55rem;letter-spacing:.06em}
+  .sec-head h2{font:600 clamp(1.6rem,3vw,2.3rem)/1.15 var(--serif);text-wrap:balance}
+  .sec-head p{grid-column:2;color:var(--muted);max-width:70ch;margin-top:.6rem}
+  @media (max-width:640px){.sec-head{grid-template-columns:1fr}.sec-head p{grid-column:1}}
+
+  h3.h{font:600 1.2rem/1.3 var(--serif);margin:2rem 0 .8rem}
+  h4.h{font:600 .78rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .5rem}
+  p + p{margin-top:.8rem}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .prose{max-width:72ch}
+  strong{font-weight:600}
+
+  .grid{display:grid;gap:1.25rem}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+
+  .card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:1.25rem 1.35rem}
+  .card h4{margin-bottom:.4rem}
+  .card ul li{padding:.32rem 0;border-top:1px dashed var(--rule);font-size:.93rem}
+  .card ul li:first-child{border-top:0}
+
+  /* Sayaçlar */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden}
+  .kpis div{padding:1.1rem 1.2rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .kpis b{display:block;font:600 1.9rem/1.1 var(--serif);color:var(--su-blue);font-variant-numeric:tabular-nums}
+  .kpis span{font-size:.82rem;color:var(--muted)}
+
+  /* Rozetler */
+  .tag{display:inline-block;font:500 .7rem/1 var(--mono);padding:.3rem .45rem;border-radius:4px;background:var(--su-hover);color:var(--su-blue);border:1px solid #cfdcec;vertical-align:middle;white-space:nowrap}
+  .tag.real{background:#e6f2f1;color:var(--su-green);border-color:#bcdcd9}
+  .tag.prop{background:#fff4ec;color:#a4440f;border-color:#f6d2bb}
+  .tag.warn{background:#fdecee;color:var(--su-red);border-color:#f4c4cb}
+
+  /* Palet */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.75rem}
+  .sw{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;font-size:.78rem}
+  .sw i{display:block;height:64px;background:var(--c)}
+  .sw div{padding:.5rem .6rem}
+  .sw code{font:500 .78rem var(--mono)}
+  .sw small{display:block;color:var(--muted);line-height:1.35}
+
+  /* Tablo */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  th,td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font:600 .72rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--alt);position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+  .dots{font-family:var(--mono);letter-spacing:.1em;color:var(--su-blue);white-space:nowrap}
+  .dots s{text-decoration:none;color:#cfd6e0}
+  tr.pick td:first-child{box-shadow:inset 3px 0 var(--su-red)}
+
+  /* Site haritası */
+  .tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .tree .node{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--su-blue);border-radius:10px;padding:1rem 1.1rem}
+  .tree .node.new{border-top-color:var(--su-green)}
+  .tree .node h4{font:600 1rem var(--serif);color:var(--ink);text-transform:none;letter-spacing:0;display:flex;justify-content:space-between;gap:.5rem}
+  .tree .node li{font-size:.86rem;padding:.2rem 0;color:#333c4a}
+  .tree .node li::before{content:"└ ";color:#a9b3c1;font-family:var(--mono)}
+
+  /* Konsept bölümleri */
+  .concept{padding:5rem 0;border-bottom:1px solid var(--rule)}
+  .concept:nth-child(even){background:var(--alt)}
+  .c-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem;margin-bottom:.6rem}
+  .c-head .no{font:600 3.2rem/1 var(--serif);color:var(--su-blue);opacity:.18}
+  .c-head h2{font:600 clamp(1.7rem,3.2vw,2.4rem)/1.1 var(--serif)}
+  .c-head .en{font:500 .8rem var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .c-idea{font-size:1.1rem;max-width:70ch;margin-bottom:1.75rem;color:#2b3342}
+  .pick-badge{font:600 .72rem var(--sans);background:var(--su-red);color:#fff;padding:.3rem .55rem;border-radius:4px;letter-spacing:.05em;text-transform:uppercase}
+
+  .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 2.5rem;margin-top:2rem}
+  .spec dl{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem 1rem;align-content:start}
+  .spec dt{font:600 .74rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.7rem 0;border-top:1px solid var(--rule)}
+  .spec dd{padding:.6rem 0;border-top:1px solid var(--rule);font-size:.93rem}
+  @media (max-width:520px){.spec dl{grid-template-columns:1fr}.spec dd{border-top:0;padding-top:0}}
+  .pal{display:flex;flex-wrap:wrap;gap:.35rem}
+  .pal span{display:inline-flex;align-items:center;gap:.35rem;font:500 .74rem var(--mono);background:#fff;border:1px solid var(--rule);border-radius:99px;padding:.18rem .55rem .18rem .2rem}
+  .pal span::before{content:"";width:1rem;height:1rem;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)}
+  .pm{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+  @media (max-width:640px){.pm{grid-template-columns:1fr}}
+  .pm div{border-radius:10px;padding:1rem 1.1rem;font-size:.9rem}
+  .pm .plus{background:#e9f4f3;border:1px solid #c5e1de}
+  .pm .minus{background:#fcf0f1;border:1px solid #f1d0d5}
+  .pm h4{color:inherit}
+  .pm li{padding:.2rem 0 .2rem 1.1rem;position:relative}
+  .pm .plus li::before{content:"+";position:absolute;left:0;color:var(--su-green);font-weight:700}
+  .pm .minus li::before{content:"–";position:absolute;left:0;color:var(--su-red);font-weight:700}
+  .refs{margin-top:1.25rem;font-size:.86rem}
+  .refs a{color:var(--su-blue)}
+
+  /* Önizleme çerçevesi */
+  .frame{border-radius:12px;overflow:hidden;border:1px solid #c9d1dc;box-shadow:0 24px 60px -28px rgb(4 64 116 / .35);background:#fff}
+  .frame .bar{display:flex;align-items:center;gap:.4rem;padding:.5rem .8rem;background:#eef1f5;border-bottom:1px solid #d6dce5;font:500 .72rem var(--mono);color:var(--muted)}
+  .frame .bar i{width:.6rem;height:.6rem;border-radius:50%;background:#cfd5de}
+  .frame .bar span{margin-left:.6rem;background:#fff;border-radius:5px;padding:.15rem .6rem;flex:1;max-width:340px}
+  .shot{container-type:inline-size;aspect-ratio:16/10;position:relative;overflow:hidden}
+  .note{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+
+  .callout{border-left:3px solid var(--su-blue);background:#fff;padding:1rem 1.25rem;border-radius:0 10px 10px 0;margin:1.5rem 0;max-width:80ch}
+  .callout.red{border-left-color:var(--su-red)}
+  .callout.green{border-left-color:var(--su-green)}
+
+  ol.steps{counter-reset:s}
+  ol.steps>li{counter-increment:s;position:relative;padding:1rem 0 1rem 3.25rem;border-top:1px solid var(--rule)}
+  ol.steps>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1rem;font:600 1.3rem/1 var(--serif);color:var(--su-blue)}
+  ol.steps h4{font:600 1.02rem var(--serif);color:var(--ink);text-transform:none;letter-spacing:0;margin-bottom:.25rem}
+
+  .check li{padding:.35rem 0 .35rem 1.6rem;position:relative;border-top:1px dashed var(--rule)}
+  .check li::before{content:"";position:absolute;left:0;top:.65rem;width:.9rem;height:.9rem;border:1.5px solid var(--su-blue);border-radius:3px}
+
+  footer.end{padding:3rem 0;font-size:.85rem;color:var(--muted)}
+
+  /* Canlı demo — Endeks filtreleme */
+  .demo{display:grid;grid-template-columns:220px 1fr;gap:1.25rem;margin-top:1.5rem}
+  @media (max-width:760px){.demo{grid-template-columns:1fr}}
+  .demo fieldset{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:.8rem 1rem;margin:0}
+  .demo legend{font:600 .72rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0 .3rem}
+  .demo label{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.88rem;padding:.25rem 0;cursor:pointer}
+  .demo label span{font:500 .75rem var(--mono);color:var(--muted)}
+  .demo input[type=search]{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--rule);border-radius:8px;margin-bottom:.8rem}
+  .demo input:focus-visible,.demo label:has(input:focus-visible){outline:2px solid var(--su-blue);outline-offset:2px}
+  .chart{display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:end;gap:3px;height:120px;padding:.5rem;background:#fff;border:1px solid var(--rule);border-radius:10px;margin-bottom:.8rem}
+  .chart div{background:var(--su-blue);border-radius:2px 2px 0 0;height:calc(var(--v) * 1%);min-height:2px;position:relative;transition:height .4s ease}
+  .chart div.dim{background:#cdd8e6}
+  .chart-x{display:flex;justify-content:space-between;font:500 .7rem var(--mono);color:var(--muted);margin:-.4rem .2rem .9rem}
+  .pubs li{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:.8rem 1rem;margin-bottom:.5rem}
+  .pubs li b{font:600 .95rem/1.35 var(--serif);display:block}
+  .pubs li small{color:var(--muted)}
+  .result-count{font:500 .8rem var(--mono);color:var(--muted);margin-bottom:.5rem}
+}
+
+/* =========================================================
+   KONSEPT ÖNİZLEMELERİ — container query birimleri (cqw)
+   .m tabanı 1.25cqw => tüm iç ölçüler em ile ölçeklenir
+   ========================================================= */
+@layer mock {
+  .m{position:absolute;inset:0;font-size:1.25cqw;line-height:1.45;overflow:hidden}
+  .m *{line-height:inherit}
+  .ph{display:grid;place-items:center;text-align:center;font:500 .8em/1.3 var(--mono);color:rgb(0 0 0 / .45);
+      background:repeating-linear-gradient(135deg, rgb(0 0 0 / .05) 0 .5em, transparent .5em 1em), #dfe4ea}
+  .lines{display:grid;gap:.45em}
+  .lines i{display:block;height:.55em;border-radius:1em;background:currentColor;opacity:.14}
+  .lines i:nth-child(2){width:92%}.lines i:nth-child(3){width:70%}
+  .ex{font-style:italic;opacity:.6;font-size:.85em}
+
+  /* 1 — KÜRSÜ */
+  .m1{background:#fff;color:#131722;font-family:"Inter",sans-serif;padding:2.4em 5em}
+  .m1 nav{display:flex;align-items:center;gap:2em;font-size:.95em;color:#5b6472;padding-bottom:1.4em;border-bottom:1px solid #e5e7eb}
+  .m1 nav b{font:600 1.25em "Source Serif 4",serif;color:#131722;margin-right:auto}
+  .m1 nav .on{color:#044074;box-shadow:0 .15em 0 #044074}
+  .m1 .hero{display:grid;grid-template-columns:7fr 4fr;gap:5em;margin-top:3.2em;align-items:start}
+  .m1 .eyebrow{font-size:.85em;letter-spacing:.08em;text-transform:uppercase;color:#1C7373;font-weight:600}
+  .m1 h3{font:600 4.6em/1.02 "Source Serif 4",serif;letter-spacing:-.02em;margin:.25em 0 .3em}
+  .m1 .role{font:400 1.45em "Source Serif 4",serif;color:#044074}
+  .m1 .lines{margin:1.6em 0 1.4em;max-width:34em}
+  .m1 .ids{display:flex;gap:1.6em;font-size:.9em;color:#044074;font-weight:500}
+  .m1 .ids span{border-bottom:1px solid #b9c8da}
+  .m1 .ph{aspect-ratio:4/5;border-radius:2px}
+  .m1 .stats{position:absolute;left:5em;right:5em;bottom:2.2em;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #131722}
+  .m1 .stats div{padding:.9em 0;font-size:.9em;color:#5b6472}
+  .m1 .stats b{display:block;font:600 2.2em/1.1 "Source Serif 4",serif;color:#131722}
+
+  /* 2 — MAKAM */
+  .m2{background:#002d55;color:#fff;font-family:"Inter",sans-serif}
+  .m2 nav{position:absolute;top:0;left:0;right:0;display:flex;gap:2.2em;align-items:center;padding:2em 5em;font-size:.9em;color:#c8d4e3;z-index:2}
+  .m2 nav b{font:400 1.3em "Libre Caslon Display",serif;color:#fff;margin-right:auto;letter-spacing:.02em}
+  .m2 .ph{position:absolute;right:0;top:0;bottom:0;width:42%;background:linear-gradient(90deg,#002d55 0%,transparent 35%),repeating-linear-gradient(135deg,rgb(255 255 255 / .04) 0 .5em,transparent .5em 1em),#173f68;color:rgb(255 255 255 / .55)}
+  .m2 .txt{position:absolute;left:5em;top:9.5em;width:52%}
+  .m2 .eyebrow{font-size:.85em;letter-spacing:.16em;text-transform:uppercase;color:#C9A66B;display:flex;align-items:center;gap:1em}
+  .m2 .eyebrow::before{content:"";width:3em;height:1px;background:#C9A66B}
+  .m2 h3{font:400 5.6em/1 "Libre Caslon Display",serif;margin:.35em 0 .3em;letter-spacing:-.01em}
+  .m2 .sub{font-size:1.15em;color:#c8d4e3}
+  .m2 .roles{position:absolute;left:5em;right:5em;bottom:2.5em;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgb(201 166 107 / .5)}
+  .m2 .roles div{padding:1.1em 1.5em 0 0;font-size:.9em;color:#c8d4e3}
+  .m2 .roles b{display:block;font:400 1.35em/1.25 "Libre Caslon Display",serif;color:#fff;margin-bottom:.25em}
+  .m2 .roles small{font:500 .85em "JetBrains Mono",monospace;color:#C9A66B}
+
+  /* 3 — BÜLTEN */
+  .m3{background:#FAF8F3;color:#131722;font-family:"IBM Plex Sans",sans-serif;padding:1.8em 4em}
+  .m3 .top{display:flex;justify-content:space-between;font:500 .8em "IBM Plex Mono",monospace;color:#6b6f76;letter-spacing:.06em;text-transform:uppercase}
+  .m3 h3{font:700 9.4em/.9 "Newsreader",serif;letter-spacing:-.045em;margin:.12em 0 .05em;white-space:nowrap}
+  .m3 .rule{border-top:3px double #131722;border-bottom:1px solid #131722;height:.5em}
+  .m3 nav{display:flex;gap:2.2em;font:500 .8em "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.8em 0;border-bottom:1px solid #d9d2c3}
+  .m3 nav .on{color:#BB001B}
+  .m3 .cols{display:grid;grid-template-columns:1.2fr 1.5fr 1fr;gap:0;margin-top:1.4em}
+  .m3 .cols>div{padding:0 1.8em;border-left:1px solid #d9d2c3}
+  .m3 .cols>div:first-child{padding-left:0;border-left:0}
+  .m3 .k{font:500 .75em "IBM Plex Mono",monospace;color:#BB001B;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6em;display:block}
+  .m3 .drop{font-size:.95em;color:#3a3f47}
+  .m3 .drop::first-letter{float:left;font:700 3.6em/.8 "Newsreader",serif;margin:.08em .1em 0 0;color:#BB001B}
+  .m3 .art{font:600 1.55em/1.18 "Newsreader",serif}
+  .m3 .meta{font:400 .82em "IBM Plex Mono",monospace;color:#6b6f76;margin-top:.7em}
+  .m3 ul li{font-size:.9em;padding:.45em 0;border-top:1px solid #e7e2d8}
+  .m3 ul li small{display:block;font:500 .85em "IBM Plex Mono",monospace;color:#6b6f76}
+
+  /* 4 — LABORATUVAR */
+  .m4{background:#EEF5F4;color:#0F2A2A;font-family:"IBM Plex Sans",sans-serif;padding:2em 4em}
+  .m4 nav{display:flex;align-items:center;gap:2em;font-size:.9em;color:#3d5f5f}
+  .m4 nav b{color:#0F2A2A;margin-right:auto;font-weight:600;font-size:1.1em}
+  .m4 nav b small{font:400 .8em "IBM Plex Mono",monospace;color:#1C7373;margin-left:.8em}
+  .m4 h3{font:600 3em/1.1 "IBM Plex Sans",sans-serif;margin:1.1em 0 .8em;letter-spacing:-.02em}
+  .m4 h3 sup{font:500 .25em "IBM Plex Mono",monospace;color:#a4440f;vertical-align:top;margin-left:.4em}
+  .m4 .wrap4{display:grid;grid-template-columns:2.2fr 1fr;gap:2em}
+  .m4 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+  .m4 .th{background:#fff;border-radius:.5em;padding:1.1em 1.1em 1.3em;border-top:.3em solid #1C7373;font-size:.92em}
+  .m4 .th b{display:block;font-size:1.08em;line-height:1.25;margin:.5em 0 .4em}
+  .m4 .th i{font:500 .78em "IBM Plex Mono",monospace;color:#1C7373;font-style:normal}
+  .m4 .th span{display:block;font-size:.82em;color:#5c7676;line-height:1.35}
+  .m4 aside{background:#0F2A2A;color:#d9ebe9;border-radius:.6em;padding:1.3em}
+  .m4 aside .k{font:500 .75em "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:#7fd1c8}
+  .m4 aside li{font-size:.85em;padding:.8em 0;border-bottom:1px solid rgb(255 255 255 / .1);line-height:1.35}
+  .m4 aside li em{display:inline-block;font:500 .8em "IBM Plex Mono",monospace;font-style:normal;background:#e8611d;color:#fff;padding:.1em .45em;border-radius:.25em;margin-bottom:.35em}
+  .m4 .bar{height:.35em;border-radius:1em;background:rgb(255 255 255 / .12);margin-top:.5em;position:relative}
+  .m4 .bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:#7fd1c8;border-radius:1em}
+
+  /* 5 — KURUM */
+  .m5{background:#e9eef5;color:#131722;font-family:"Open Sans",sans-serif}
+  .m5 .util{background:#002d55;color:#c4d3e6;font-size:.78em;display:flex;gap:2em;padding:.6em 4em}
+  .m5 .util span:last-child{margin-left:auto}
+  .m5 header{background:#fff;display:flex;align-items:center;gap:2.2em;padding:1.1em 4em;font-size:.92em;font-weight:600;color:#044074;border-bottom:1px solid #d5deea}
+  .m5 header .logo{width:13em;height:2.8em;margin-right:auto;font-size:.8em}
+  .m5 .crumb{padding:1.1em 4em .6em;font-size:.8em;color:#5b6472}
+  .m5 .crumb b{color:#044074}
+  .m5 .card5{margin:0 4em;background:#fff;border-radius:.4em;display:grid;grid-template-columns:12em 1fr;gap:2.2em;padding:1.8em;box-shadow:0 .2em .8em rgb(4 64 116 / .06)}
+  .m5 .card5 .ph{aspect-ratio:3/4;border-radius:.3em}
+  .m5 h3{font:700 2.1em/1.15 "Merriweather",serif;color:#044074}
+  .m5 .t{font-size:.95em;color:#1C7373;font-weight:600;margin:.3em 0 1em}
+  .m5 table{border-collapse:collapse;font-size:.85em;width:100%}
+  .m5 td{padding:.45em .8em .45em 0;border-bottom:1px solid #eef1f5;vertical-align:top}
+  .m5 td:first-child{color:#5b6472;width:9em}
+  .m5 .tabs{margin:1.2em 4em 0;display:flex;gap:.3em;font-size:.85em;font-weight:600}
+  .m5 .tabs span{background:#fff;padding:.7em 1.3em;border-radius:.4em .4em 0 0;color:#5b6472}
+  .m5 .tabs .on{background:#044074;color:#fff}
+
+  /* 6 — AKIM */
+  .m6{background:#0B1426;color:#E6EDF7;font-family:"Inter",sans-serif;
+      background-image:linear-gradient(rgb(255 255 255 / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255 / .035) 1px,transparent 1px);background-size:3.2em 3.2em}
+  .m6 nav{margin:1.6em 4em 0;display:flex;align-items:center;gap:2em;font-size:.88em;color:#9fb0c8;background:rgb(19 33 58 / .7);border:1px solid rgb(255 255 255 / .08);border-radius:3em;padding:.7em 1.4em}
+  .m6 nav b{font:600 1.1em "Sora",sans-serif;color:#fff;margin-right:auto}
+  .m6 nav .cta{background:#2962ff;color:#fff;padding:.35em 1em;border-radius:2em}
+  .m6 .k{font:500 .85em "JetBrains Mono",monospace;color:#3DD6C6;margin:3.4em 4em 0;letter-spacing:.06em}
+  .m6 h3{font:700 6em/.95 "Sora",sans-serif;letter-spacing:-.04em;margin:.2em 0 0 .66em;background:linear-gradient(90deg,#fff 30%,#7aa2ff 75%,#3DD6C6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .m6 .sub{margin:.9em 4em 0;color:#9fb0c8;font-size:1.1em}
+  .m6 svg{position:absolute;left:0;right:0;top:41%;width:100%;height:16%;overflow:visible}
+  .m6 svg path{fill:none;stroke:#3DD6C6;stroke-width:1.5;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out .3s forwards;filter:drop-shadow(0 0 6px rgb(61 214 198 / .6))}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.m6 svg path{animation:none;stroke-dashoffset:0}}
+  .m6 .line{position:absolute;left:4em;right:4em;bottom:3em}
+  .m6 .line::before{content:"";position:absolute;left:0;right:0;top:.55em;height:2px;background:linear-gradient(90deg,#2962ff,#3DD6C6)}
+  .m6 .line ol{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+  .m6 .line li{padding-top:1.8em;font-size:.82em;color:#9fb0c8;position:relative;line-height:1.3}
+  .m6 .line li::before{content:"";position:absolute;top:.2em;left:0;width:.9em;height:.9em;border-radius:50%;background:#0B1426;border:2px solid #3DD6C6}
+  .m6 .line li:last-child::before{background:#3DD6C6;box-shadow:0 0 0 .4em rgb(61 214 198 / .2)}
+  .m6 .line b{display:block;font:600 1.2em "JetBrains Mono",monospace;color:#fff}
+
+  /* 7 — ENDEKS */
+  .m7{background:#F1F6FB;color:#131722;font-family:"Inter",sans-serif;display:grid;grid-template-columns:15em 1fr;font-variant-numeric:tabular-nums}
+  .m7 aside{background:#fff;border-right:1px solid #dde5ef;padding:1.6em 1.4em;font-size:.85em}
+  .m7 aside b.n{display:block;font-size:1.15em;margin-bottom:.1em}
+  .m7 aside small{color:#5b6472;display:block;margin-bottom:1.4em}
+  .m7 aside .k{font-size:.75em;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#5b6472;margin:1.2em 0 .5em}
+  .m7 aside li{display:flex;justify-content:space-between;padding:.32em .5em;border-radius:.35em}
+  .m7 aside li.on{background:#e3ecf7;color:#044074;font-weight:600}
+  .m7 aside li span{font-family:"JetBrains Mono",monospace;color:#5b6472}
+  .m7 main{padding:1.6em 2em;display:grid;grid-template-rows:auto auto 1fr;gap:1.1em;min-width:0}
+  .m7 .search{background:#fff;border:1px solid #d3dce8;border-radius:.5em;padding:.75em 1em;color:#8892a0;font-size:.95em;display:flex;justify-content:space-between}
+  .m7 .search kbd{font:500 .8em "JetBrains Mono",monospace;border:1px solid #d3dce8;border-radius:.3em;padding:0 .4em}
+  .m7 .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em}
+  .m7 .kp div{background:#fff;border:1px solid #dde5ef;border-radius:.5em;padding:.8em 1em;font-size:.8em;color:#5b6472}
+  .m7 .kp b{display:block;font-size:2em;color:#044074;line-height:1.1}
+  .m7 .low{display:grid;grid-template-columns:1.35fr 1fr;gap:1em;min-height:0}
+  .m7 .box{background:#fff;border:1px solid #dde5ef;border-radius:.5em;padding:1em 1.1em;overflow:hidden}
+  .m7 .box .k{font-size:.75em;font-weight:600;color:#5b6472;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6em}
+  .m7 .row{padding:.55em 0;border-top:1px solid #eef2f7;font-size:.8em;line-height:1.3}
+  .m7 .row:first-of-type{border-top:0}
+  .m7 .row em{font:500 .8em "JetBrains Mono",monospace;font-style:normal;padding:.05em .35em;border-radius:.25em;background:#e3ecf7;color:#044074;margin-right:.4em}
+  .m7 .row em.s{background:#e6f2f1;color:#1C7373}
+  .m7 .bars{display:flex;align-items:end;gap:.25em;height:11em}
+  .m7 .bars i{flex:1;background:#044074;border-radius:.15em .15em 0 0;height:calc(var(--v)*1%)}
+  .m7 .bars i.h{background:#1C7373}
+  .m7 .axis{display:flex;justify-content:space-between;font:500 .7em "JetBrains Mono",monospace;color:#8892a0;margin-top:.3em}
+}
+
+@media print{
+  .topnav{display:none}
+  .concept,section.block{break-inside:avoid-page;padding:2rem 0}
+  .frame{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Rapor bölümleri">
+  <div class="wrap">
+    <b>Aşama 1 Raporu</b>
+    <a href="#ozet">Özet</a>
+    <a href="#gereksinim">Gereksinimler</a>
+    <a href="#kurum">Kurumsal kimlik</a>
+    <a href="#cv">CV analizi</a>
+    <a href="#mimari">Bilgi mimarisi</a>
+    <a href="#konseptler">7 konsept</a>
+    <a href="#karsilastirma">Karşılaştırma</a>
+    <a href="#ilk3">En iyi 3</a>
+    <a href="#teknoloji">Teknoloji</a>
+    <a href="#referanslar">Referanslar</a>
+    <a href="#yolharitasi">Yol haritası</a>
+    <a href="#gorusme">Görüşme hazırlığı</a>
+  </div>
+</nav>
+
+<header class="cover" id="ozet">
+  <div class="wrap">
+    <p class="kicker">Tasarım danışmanlığı · Aşama 1 · Araştırma ve konsept</p>
+    <h1>Prof. Dr. Ertuğrul Çam için akademik portfolyo: yedi tasarım yönü</h1>
+    <p class="lead">Bu rapor; gereksinim analizini, Samsun Üniversitesi'nin kurumsal tasarım dilinin kaynak koddan çıkarılmış renklerini, akademik CV'nin envanterini ve bilgi mimarisini, yedi ayrı tasarım konseptini, önerilen üç finalisti, teknoloji kararlarını ve ilk müşteri görüşmesinin hazırlığını içerir.</p>
+    <div class="meta">
+      <span>Hazırlanma: <b>1 Aralık 2026</b></span>
+      <span>Kaynak: <b>AVESİS çıktısı CV (14 sayfa)</b> + <b>samsun.edu.tr</b></span>
+      <span>Durum: <b>Kod öncesi · tasarım onayı bekliyor</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== 1. GEREKSİNİM ========== -->
+<section class="block" id="gereksinim">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>Gereksinim analizi</h2>
+      <p>Projeyi zorlayan şey estetik değil, <strong>ölçek ve çift kimlik</strong>: Bir yanda 30 yıllık akademik üretim, öte yanda rektör yardımcılığı makamı. Tasarım bu ikisini aynı anda taşımalı.</p></div>
+
+    <div class="grid g3">
+      <div class="card"><h4 class="h">Asıl problem 1 — Yoğunluk</h4>
+        <p class="small">80 makale kaydı, 49 bildiri, 28 proje, 24 yönetilen tez. Uzun bir listeyi okutmak yerine <strong>taranabilir</strong> hâle getirmek gerekiyor: filtre, gruplama, özet → detay.</p></div>
+      <div class="card"><h4 class="h">Asıl problem 2 — Çift kimlik</h4>
+        <p class="small">Ziyaretçinin bir kısmı “rektör yardımcısı kim?” (basın, kurum), bir kısmı “ne çalışıyor?” (araştırmacı, öğrenci, sanayi) sorusuyla gelir. İlk ekran ikisine de 5 saniyede cevap vermeli.</p></div>
+      <div class="card"><h4 class="h">Asıl problem 3 — Ayırt edicilik</h4>
+        <p class="small">AVESİS zaten bütün veriyi listeliyor. Sitenin varlık sebebi: <strong>seçim, anlatı ve sunum kalitesi</strong>. “AVESİS'in kopyası” görünürse proje amacını kaçırır.</p></div>
+    </div>
+
+    <h3 class="h">Kullanıcı grupları ve ilk aradıkları şey</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Ziyaretçi</th><th>Geliş amacı</th><th>Sitenin vermesi gereken</th></tr></thead>
+      <tbody>
+        <tr><td>Araştırmacı / hakem / editör</td><td>Yayınlar, alan, metrik</td><td>Filtrelenebilir yayın listesi, DOI, ORCID/Scholar bağlantıları</td></tr>
+        <tr><td>Lisansüstü aday öğrenci</td><td>Hangi konularda tez yönetiyor?</td><td>Araştırma temaları, yönetilen tezler, iletişim</td></tr>
+        <tr><td>Sanayi / proje ortağı</td><td>Proje deneyimi, Ar-Ge iş birliği</td><td>Proje listesi (TÜBİTAK 1501/1507, sanayi), konular</td></tr>
+        <tr><td>Basın, kurum içi, protokol</td><td>Kimdir, hangi görevde?</td><td>Kısa biyografi, güncel görevler, resmî fotoğraf</td></tr>
+        <tr><td>Lisans öğrencisi</td><td>Dersler, ulaşma yolu</td><td>Ders listesi, iletişim/ofis bilgisi</td></tr>
+      </tbody></table></div>
+
+    <h3 class="h">Kalite hedefleri (ölçülebilir)</h3>
+    <div class="grid g4">
+      <div class="card"><h4 class="h">Erişilebilirlik</h4><p class="small">WCAG 2.2 AA · metin kontrastı ≥ 4.5:1 · klavye ile tam gezinme · <code>prefers-reduced-motion</code></p></div>
+      <div class="card"><h4 class="h">Performans</h4><p class="small">Lighthouse ≥ 95 · LCP &lt; 2.5 sn (mobil 4G) · JS ana sayfada &lt; 30 KB</p></div>
+      <div class="card"><h4 class="h">SEO</h4><p class="small">Anlamsal HTML · schema.org <code>Person</code> + <code>ScholarlyArticle</code> · TR/EN <code>hreflang</code></p></div>
+      <div class="card"><h4 class="h">Bakım</h4><p class="small">İçerik tek JSON kaynağında · tasarım koddan ayrık · yeni yayın eklemek = 1 kayıt</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. KURUM ========== -->
+<section class="block" id="kurum">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>Samsun Üniversitesi kurumsal tasarım dili</h2>
+      <p>Renkler tahmin edilmedi: samsun.edu.tr'nin stil dosyasındaki <code>:root</code> CSS değişkenleri ve sayfadaki hesaplanmış (computed) stiller tarayıcıda okunarak çıkarıldı.</p></div>
+
+    <div class="swatches">
+      <div class="sw" style="--c:#044074"><i></i><div><code>#044074</code><small><b>--color-corporate-blue</b><br>Ana kurum rengi, menü, başlık, buton</small></div></div>
+      <div class="sw" style="--c:#002d55"><i></i><div><code>#002D55</code><small><b>--color-theme-dark</b><br>Üst araç çubuğu, koyu zemin</small></div></div>
+      <div class="sw" style="--c:#1C7373"><i></i><div><code>#1C7373</code><small><b>--color-corporate-green</b><br>İkincil kurum rengi</small></div></div>
+      <div class="sw" style="--c:#BB001B"><i></i><div><code>#BB001B</code><small><b>--color-corporate-red</b><br>Vurgu, uyarı</small></div></div>
+      <div class="sw" style="--c:#131722"><i></i><div><code>#131722</code><small><b>--color-black</b><br>Gövde metni</small></div></div>
+      <div class="sw" style="--c:#e9eef5"><i></i><div><code>#E9EEF5</code><small><b>--color-bg</b><br>Bölüm zemini</small></div></div>
+      <div class="sw" style="--c:#f1f6fb"><i></i><div><code>#F1F6FB</code><small><b>--color-hover</b><br>Hover / açık yüzey</small></div></div>
+      <div class="sw" style="--c:#e8611d"><i></i><div><code>#E8611D</code><small><b>--color-orange</b><br>Yardımcı (seyrek)</small></div></div>
+      <div class="sw" style="--c:#2962ff"><i></i><div><code>#2962FF</code><small><b>--color-blue</b><br>Canlı mavi (dijital vurgu)</small></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:1.5rem">
+      <div class="card"><h4 class="h">Gözlemler</h4><ul>
+        <li><strong>Tipografi:</strong> tüm sitede tek font, <code>Open Sans</code> (<code>--font-theme</code>). Serif kullanılmıyor.</li>
+        <li><strong>Zemin:</strong> ağırlıklı beyaz; bölümler <code>#E9EEF5</code>/<code>#F2F4F6</code> ile ayrılıyor.</li>
+        <li><strong>Butonlar:</strong> dolgu <code>#044074</code> + beyaz metin, köşe yuvarlaklığı düşük (0–6 px); ikon butonları daire.</li>
+        <li><strong>Kenarlıklar:</strong> çok düşük kontrastlı gri, <code>rgb(155 155 155 / 12–32%)</code>.</li>
+        <li><strong>Dil:</strong> kart tabanlı, ikonlu hızlı erişim, slider ağırlıklı, bilgi portalı karakteri.</li>
+      </ul></div>
+      <div class="card"><h4 class="h">Tasarım kararı</h4><ul>
+        <li><strong>Uyumlu ol, kopyalama:</strong> <code>#044074</code> her konseptte “çapa” renk. Kurum sitesinin portal düzeni ve slider dili alınmayacak; bu bir kişisel akademik profil.</li>
+        <li><strong>Kendi karakteri:</strong> Kurum serif kullanmıyor. Akademik otoriteyi serif başlıkla (Source Serif / Newsreader / Libre Caslon) kurmak portfolyoyu ayrıştırır.</li>
+        <li><strong>Kırmızı <code>#BB001B</code></strong> yalnız küçük editoryal vurgularda; geniş alanda “uyarı” algısı yaratır.</li>
+        <li><strong>Logo</strong> kullanımı için Kurumsal İletişim onayı istenmeli (bkz. Görüşme soruları).</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. CV ========== -->
+<section class="block" id="cv">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>CV envanteri: ne var, ne yok, ne sorunlu?</h2>
+      <p>Aşağıdaki tüm sayılar CV PDF'indeki kayıtlar tek tek sayılarak çıkarıldı. Üstteki metrikler CV'nin kendi “Metrikler” bölümünden alındı. <span class="tag real">CV</span> gerçek veri, <span class="tag prop">ÖNERİ</span> benim önerim, <span class="tag warn">SORU</span> müşteriyle netleşmeli.</p></div>
+
+    <div class="kpis">
+      <div><b>133</b><span>Yayın (CV metriği)</span></div>
+      <div><b>1.922</b><span>Atıf · Scopus</span></div>
+      <div><b>21</b><span>h-indeks · Scopus</span></div>
+      <div><b>80</b><span>Makale kaydı</span></div>
+      <div><b>49</b><span>Bildiri kaydı</span></div>
+      <div><b>28</b><span>Desteklenen proje</span></div>
+      <div><b>24</b><span>Yönetilen tez (7 Dr · 17 YL)</span></div>
+      <div><b>30</b><span>Yıl akademik kariyer (1996–2026)</span></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:1.5rem">
+      <div class="card"><h4 class="h">Makalelerin indeks dağılımı <span class="tag real">CV</span></h4><ul>
+        <li>SCI-Expanded (+Scopus) <b style="float:right">26</b></li>
+        <li>Scopus + TR Dizin <b style="float:right">10</b></li>
+        <li>TR Dizin <b style="float:right">25</b></li>
+        <li>Diğer hakemli dergi <b style="float:right">19</b></li>
+      </ul><p class="note">Yıl aralığı 2002–2026. Mükerrerler ayıklanmadan sayılmıştır.</p></div>
+      <div class="card"><h4 class="h">Projelerin destek kaynağı <span class="tag real">CV</span></h4><ul>
+        <li>TÜBİTAK (10'u 1507 KOBİ Ar-Ge) <b style="float:right">16</b></li>
+        <li>Diğer resmî kurumlar <b style="float:right">6</b></li>
+        <li>BAP (üniversite) <b style="float:right">3</b></li>
+        <li>KOSGEB / SANTEZ <b style="float:right">2</b></li>
+        <li>Kalkınma Ajansı (Ahiler) <b style="float:right">1</b></li>
+      </ul><p class="note">Bu, sanayi iş birliği ağırlıklı güçlü bir profil, sitede öne çıkarılmalı.</p></div>
+      <div class="card"><h4 class="h">Kariyer ve görevler <span class="tag real">CV</span></h4><ul>
+        <li>Arş. Gör. 1996 → Öğr. Gör. 1999 → Yrd. Doç. 2004 → Doç. 2012 → Prof. 2017</li>
+        <li>Dekan, Kırıkkale Ü. Mühendislik F. (2020–2021)</li>
+        <li>Dekan, Samsun Ü. Özdemir Bayraktar Havacılık ve Uzay Bilimleri F. (2021–2025)</li>
+        <li>Anabilim Dalı Başkanı (2021–)</li>
+        <li>Rektör Yardımcısı, Samsun Ü. (2026–)</li>
+      </ul></div>
+    </div>
+
+    <h3 class="h">CV'de olmayan kategoriler (siteden çıkarıldı, müşteriye sorulacak)</h3>
+    <p class="prose">Brifte geçen <strong>kitaplar ve kitap bölümleri, patentler, ödüller, üyelikler, uluslararası deneyim, danışmanlıklar</strong> CV'de yer almıyor. Bu yüzden sitede bu başlıklar <em>şimdilik yok</em>. Varsa müşteriden kaynak belgesiyle istenecek. Uydurulmayacak.</p>
+    <p class="prose" style="margin-top:.6rem">CV'de olup briften eksik olanlar eklendi: <strong>Yönetilen tezler, Bilimsel hakemlikler, Uluslararası araştırmacı kimlikleri, Metrikler, Yaptığı tezler (Dr./YL)</strong>.</p>
+
+    <h3 class="h">Veri kalitesi sorunları (görüşmede netleştirilmeli) <span class="tag warn">SORU</span></h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>#</th><th>Bulgu</th><th>Etki</th><th>Öneri</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>İdari deneyimde <strong>3 kaydın görev adı yok</strong> (Kırıkkale Ü. 2008–2021, 2014–2018, 2007–2012).</td><td>Zaman çizelgesi eksik kalır</td><td>Görev adlarını sor</td></tr>
+        <tr><td>2</td><td>“Rektör Yardımcısı” kaydı AVESİS'te <em>Elektrik-Elektronik Müh. Bölümü</em> altında görünüyor.</td><td>Yanlış birim izlenimi</td><td>Sitede “Samsun Üniversitesi Rektör Yardımcısı” yaz, başlangıç tarihini teyit et</td></tr>
+        <tr><td>3</td><td>Mükerrer makale kayıtları: XVII = XXV, XVIII = XXIV, LIV = LV = LVIII, XXX ≈ XXXI (aynı cilt/sayfa).</td><td>Sayılar şişer, güven kaybı</td><td>Tekilleştir, DOI ile eşleştir</td></tr>
+        <tr><td>4</td><td>XL ve XLI farklı başlıklarla <strong>aynı cilt ve sayfa</strong> (4/3, 122–128) bilgisini taşıyor.</td><td>Olası veri hatası</td><td>Doğru künyeyi sor</td></tr>
+        <tr><td>5</td><td>Bildiri XLIII'ün başlığı konferans adıyla aynı; bir hakemlikte dergi adı yok.</td><td>Eksik künye</td><td>Düzelt</td></tr>
+        <tr><td>6</td><td>PDF'ten kopyalamada “ll/fi” bitişik harfleri kayboluyor (“Akıl ı”, “control er”).</td><td>Yazım hataları siteye taşınır</td><td><strong>Veriyi PDF'ten değil</strong>, AVESİS/ORCID'den BibTeX veya Excel olarak al</td></tr>
+        <tr><td>7</td><td>Sistem etiketli araştırma alanları (“Enerji”, “Sinyal İşleme”) gerçek odağı yansıtmıyor.</td><td>Zayıf anlatı</td><td>Başlıklardan türetilmiş temalar <span class="tag prop">ÖNERİ</span>, aşağıda</td></tr>
+        <tr><td>8</td><td>DOI, özet, PDF bağlantısı, fotoğraf, biyografi, İngilizce içerik ve metrik tarihi yok.</td><td>Etkileşim düşük</td><td>Materyal listesinde iste</td></tr>
+      </tbody></table></div>
+
+    <h3 class="h">Araştırma temaları: yayın ve proje başlıklarından türetilmiş öneri <span class="tag prop">ÖNERİ</span></h3>
+    <div class="grid g3">
+      <div class="card"><h4 class="h">T1</h4><p>Güç sistemlerinde yük-frekans kontrolü</p></div>
+      <div class="card"><h4 class="h">T2</h4><p>Rüzgâr ve güneş enerjisi sistemleri</p></div>
+      <div class="card"><h4 class="h">T3</h4><p>Sanal güç santralleri ve elektrik piyasası</p></div>
+      <div class="card"><h4 class="h">T4</h4><p>Raylı sistemlerde enerji verimliliği</p></div>
+      <div class="card"><h4 class="h">T5</h4><p>Akıllı ve mikro şebekeler, IoT tabanlı izleme</p></div>
+      <div class="card"><h4 class="h">T6</h4><p>Optimizasyon ve yapay zekâ yöntemleri (bulanık mantık, GA, YSA, sürü algoritmaları)</p></div>
+    </div>
+    <p class="note">Bu adlandırma bir tasarım önerisidir; Prof. Dr. Çam'ın onayı olmadan sitede kullanılmayacak.</p>
+  </div>
+</section>
+
+<!-- ========== 4. MİMARİ ========== -->
+<section class="block" id="mimari">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>Bilgi mimarisi</h2>
+      <p>Kural: <strong>ana sayfa özetler, alt sayfa listeler, liste filtrelenir, kayıt detaylanır.</strong> 7 konseptin hepsi bu aynı içerik modelini farklı biçimde gösterir. Böylece müşteri bilgiyi değil, sunumu karşılaştırır.</p></div>
+
+    <div class="tree">
+      <div class="node"><h4>Ana Sayfa</h4><ul><li>Kimlik + güncel görev</li><li>Metrikler (tarihli)</li><li>Seçilmiş yayınlar (5–6)</li><li>Devam eden projeler</li><li>Akademik profil bağlantıları</li></ul></div>
+      <div class="node"><h4>Hakkında / Özgeçmiş</h4><ul><li>Biyografi (kısa + uzun)</li><li>Eğitim (3) + tezleri (2)</li><li>Akademik unvanlar (6)</li><li>Yabancı dil</li><li>PDF CV indir</li></ul></div>
+      <div class="node"><h4>Yönetim</h4><ul><li>Güncel görevler</li><li>İdari görev zaman çizelgesi</li><li>Kurul / senato üyelikleri</li></ul></div>
+      <div class="node new"><h4>Araştırma <span class="tag prop">YENİ</span></h4><ul><li>6 tema (onay sonrası)</li><li>Tema sayfası: yayın + proje + tez</li></ul></div>
+      <div class="node"><h4>Yayınlar</h4><ul><li>Makaleler (tekilleştirilmiş)</li><li>Bildiriler</li><li>Filtre: tür · indeks · yıl · tema</li><li>Arama · BibTeX · DOI</li></ul></div>
+      <div class="node"><h4>Projeler</h4><ul><li>Devam eden / tamamlanan</li><li>Destek: TÜBİTAK, kurumlar, BAP, KOSGEB, Ajans</li><li>Rol ve süre</li></ul></div>
+      <div class="node new"><h4>Öğretim ve Danışmanlık <span class="tag real">CV</span></h4><ul><li>Verdiği dersler (10)</li><li>Yönetilen tezler (24)</li></ul></div>
+      <div class="node new"><h4>Bilimsel Hizmet <span class="tag real">CV</span></h4><ul><li>Hakemlikler (5)</li><li>Akademik kimlikler: ORCID, Scholar, Scopus, WoS, YÖKSİS, AVESİS</li></ul></div>
+      <div class="node"><h4>İletişim</h4><ul><li>Kurumsal e-posta, ofis</li><li>Özel kalem (görev gereği), <span class="tag warn">SORU</span></li><li>Harita (isteğe bağlı)</li></ul></div>
+    </div>
+
+    <h3 class="h">Yoğunluk yönetimi araçları: hangisi nerede?</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Yöntem</th><th>Kullanım yeri</th><th>Not</th></tr></thead>
+      <tbody>
+        <tr><td>Kategorili arşiv</td><td>Yayınlar, Projeler, Tezler</td><td>Her biri ayrı URL: SEO ve paylaşılabilirlik</td></tr>
+        <tr><td>Yıl ve türe göre filtre</td><td>Yayınlar, Projeler</td><td>Filtre durumu URL parametresinde (<code>?indeks=sci&amp;yil=2020-2026</code>)</td></tr>
+        <tr><td>Arama</td><td>Yayın arşivi; site geneli (isteğe bağlı)</td><td>~200 kayıt için düz JS yeterli; Türkçe karakter normalizasyonu şart (ı/i, ş/s)</td></tr>
+        <tr><td>Yayın kartı / künye satırı</td><td>Tüm listeler</td><td>Kart değil, <strong>satır</strong> önerilir: 80 kart yorucu, 80 satır taranır</td></tr>
+        <tr><td>Zaman çizelgesi</td><td>Özgeçmiş, Yönetim</td><td>Akademik ve idari iki şerit</td></tr>
+        <tr><td>İstatistik göstergeleri</td><td>Ana sayfa, Yayınlar üstü</td><td>Her metrikte kaynak + tarih (“Scopus, Kasım 2026”)</td></tr>
+        <tr><td>Detay sayfası</td><td>Proje, tema (yayın için DOI yeterli)</td><td>Her yayına ayrı sayfa gereksiz bakım yükü</td></tr>
+        <tr><td>PDF CV</td><td>Özgeçmiş</td><td>CSS <code>@media print</code> ile siteden üretilir; ayrı dosya bakımı yok</td></tr>
+        <tr><td>Profil bağlantıları</td><td>Header/footer + Hakkında</td><td>CV'deki ID'ler: ORCID 0000-0001-6491-9225, Scholar Hnm9Z4MAAAAJ, Scopus 56127315700, WoS ABB-2611-2020, YÖKSİS 39024</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ========== 5. KONSEPTLER ========== -->
+<div id="konseptler">
+  <section class="block" style="padding-bottom:2rem;border-bottom:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>Yedi tasarım konsepti</h2>
+        <p>Her konsept farklı bir <strong>soruya</strong> cevap verir; yalnızca renk değişimi yok. Önizlemeler gerçek HTML/CSS ile çizildi (görsel değil). <strong>İsim, unvan, tarih, sayı ve başlıkların tamamı CV'den</strong>; köşeli parantez ve taralı kutular yer tutucudur. Portre fotoğrafı henüz olmadığı için taralı alan kullanıldı.</p></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <article class="concept" id="k1"><div class="wrap">
+    <div class="c-head"><span class="no">01</span><h2>Kürsü</h2><span class="en">Modern Academic</span></div>
+    <p class="c-idea"><strong>Soru: “İçerik kendini anlatabilir mi?”</strong> Bol beyaz alan, serif başlık, ince çizgiler. Tasarım geri çekilir, bilgi öne çıkar. On yıl sonra da eskimeyecek bir akademik sayfa.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ertugrulcam.[alan-adı] / </span></div>
+      <div class="shot"><div class="m m1">
+        <nav><b>Ertuğrul Çam</b><span class="on">Profil</span><span>Araştırma</span><span>Yayınlar</span><span>Projeler</span><span>Öğretim</span><span>İletişim</span><span>TR · EN</span></nav>
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Samsun Üniversitesi · Elektrik-Elektronik Mühendisliği</p>
+            <h3>Prof. Dr.<br>Ertuğrul Çam</h3>
+            <p class="role">Rektör Yardımcısı</p>
+            <div class="lines"><i></i><i></i><i></i></div>
+            <p class="ex" style="margin:-.8em 0 1.2em">[kısa biyografi, müşteriden]</p>
+            <p class="ids"><span>ORCID</span><span>Google Scholar</span><span>Scopus</span><span>Web of Science</span><span>AVESİS</span></p>
+          </div>
+          <div class="ph">Portre<br>4:5</div>
+        </div>
+        <div class="stats"><div><b>133</b>Yayın</div><div><b>1.922</b>Atıf · Scopus</div><div><b>21</b>h-indeks · Scopus</div><div><b>24</b>Yönetilen tez</div></div>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#fff">#FFFFFF</span><span style="--c:#F6F5F2">#F6F5F2</span><span style="--c:#131722">#131722</span><span style="--c:#044074">#044074</span><span style="--c:#1C7373">#1C7373</span><span style="--c:#5B6472">#5B6472</span></div></dd>
+        <dt>Fontlar</dt><dd><b>Source Serif 4</b> (başlık; tam Türkçe desteği, akademik yayın hissi) + <b>Inter</b> (gövde, arayüz)</dd>
+        <dt>Ana sayfa</dt><dd>Menü → Kimlik hero → 4'lü metrik bandı → Araştırma alanları (metin liste) → Seçilmiş 5 yayın → Güncel 3 proje → Profil bağlantıları</dd>
+        <dt>Menü</dt><dd>6 öğe + TR/EN. Aktif sayfa alt çizgiyle. Mobilde <code>&lt;details&gt;</code> tabanlı açılır menü (JS'siz)</dd>
+        <dt>Hero</dt><dd>12 sütun ızgarada 7/5 bölünme. İsim <code>clamp(2.5rem, 6vw, 4.5rem)</code> serif. Portre 4:5, doğal renk.</dd>
+        <dt>CV sunumu</dt><dd>Tek sayfa, solda yapışkan içindekiler (<code>position: sticky</code>), sağda tarih–bilgi <code>&lt;dl&gt;</code> listeleri. Yazdır = PDF CV.</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Yıla göre gruplu künye satırları; indeks rozeti (SCI-E / Scopus / TR Dizin); üstte tür sekmeleri</dd>
+        <dt>Projeler · idari</dt><dd>Projeler: program · başlık · yıl satırı. İdari görevler: kronolojik sade liste</dd>
+        <dt>Mobil</dt><dd>Tek sütun, metrik bandı 2×2 ızgara, içindekiler açılır kutu</dd>
+        <dt>Etkileşim</dt><dd>Neredeyse yok: bağlantı alt çizgisi geçişi, sayfalar arası View Transitions ile yumuşak geçiş</dd>
+        <dt>Hedef deneyim</dt><dd>“Sakin, güvenilir, hızlı.” Ziyaretçi aradığını 2 tıkta bulur.</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>En hızlı ve en erişilebilir seçenek</li><li>Bakımı en kolay, uzun ömürlü</li><li>Uluslararası akademik sitelerin (al-folio vb.) diline yakın</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li>“Sade” ile “sıradan” arası çizgi ince; tipografi ustalığı ister</li><li>Rektör yardımcılığı vurgusu zayıf kalabilir</li><li>İleri CSS gösterimi orta düzeyde</li></ul></div></div>
+    <p class="refs">Referans: <a href="https://github.com/alshedivat/al-folio">al-folio (GitHub)</a> · <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages (GitHub)</a> · <a href="https://www.framer.com/marketplace/templates/tenure/">Framer “Tenure”</a></p>
+  </div></article>
+
+  <!-- 2 -->
+  <article class="concept" id="k2"><div class="wrap">
+    <div class="c-head"><span class="no">02</span><h2>Makam</h2><span class="en">Executive Profile</span><span class="pick-badge">Finalist</span></div>
+    <p class="c-idea"><strong>Soru: “Bu kişi kim ve hangi sorumluluğu taşıyor?”</strong> Önce kişi ve makam, sonra veriler. Koyu kurumsal lacivert, büyük portre ve tek bir ayırt edici öğe: kurum paletinde olmayan, yalnız ince çizgi ve etiketlerde kullanılan pirinç tonu.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ertugrulcam.[alan-adı] / </span></div>
+      <div class="shot"><div class="m m2">
+        <nav><b>Ertuğrul Çam</b><span>Hakkında</span><span>Görevler</span><span>Araştırma</span><span>Yayınlar</span><span>Projeler</span><span>İletişim</span></nav>
+        <div class="ph">Profesyonel portre<br>(stüdyo çekimi önerilir)</div>
+        <div class="txt">
+          <p class="eyebrow">Rektör Yardımcısı · Samsun Üniversitesi</p>
+          <h3>Prof. Dr.<br>Ertuğrul Çam</h3>
+          <p class="sub">Elektrik-Elektronik Mühendisliği · Elektrik Tesisleri Anabilim Dalı</p>
+        </div>
+        <div class="roles">
+          <div><b>Rektör Yardımcısı</b><small>2026 –</small></div>
+          <div><b>Anabilim Dalı Başkanı</b><small>2021 –</small></div>
+          <div><b>Dekan, Havacılık ve Uzay Bilimleri F.</b><small>2021 – 2025</small></div>
+        </div>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#002D55">#002D55</span><span style="--c:#044074">#044074</span><span style="--c:#C9A66B">#C9A66B</span><span style="--c:#F4F1EA">#F4F1EA</span><span style="--c:#131722">#131722</span><span style="--c:#FFFFFF">#FFFFFF</span></div><p class="note">Pirinç <code>#C9A66B</code> yalnız koyu zeminde (≈ 7:1 kontrast); açık zeminde metin rengi olarak kullanılmaz.</p></dd>
+        <dt>Fontlar</dt><dd><b>Libre Caslon Display</b> (isim ve görev başlıkları; klasik, resmî) + <b>Inter</b> (gövde) + <b>JetBrains Mono</b> (tarihler)</dd>
+        <dt>Ana sayfa</dt><dd>Tam ekran hero → Güncel görevler → Uzmanlık alanları → Akademik yolculuk (6 kilometre taşı) → Seçilmiş yayın ve projeler → Haberler <span class="tag warn">SORU</span> → İletişim</dd>
+        <dt>Menü</dt><dd>Hero üzerinde şeffaf; kaydırınca opak lacivert olur (<code>IntersectionObserver</code> ile tek sınıf değişimi)</dd>
+        <dt>Hero</dt><dd>Solda unvan etiketi + isim + birim, sağda %42 genişlikte portre (lacivert gradyanla erir), altta 3 güncel görev pirinç çizgiyle</dd>
+        <dt>CV sunumu</dt><dd>“Akademik yolculuk”: iki şeritli dikey zaman çizelgesi. Sol akademik unvanlar, sağ idari görevler; 1991 → 2026</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Ana sayfada müşterinin seçtiği 6 yayın; “Tüm yayınlar” Endeks konseptindeki arşiv sayfasına gider (hibrit)</dd>
+        <dt>Projeler · idari</dt><dd>Görevler büyük kartlar; projeler destek kaynağına göre gruplar (TÜBİTAK 1001/1501/1507/3501, kurumlar, BAP…)</dd>
+        <dt>Mobil</dt><dd>Portre üstte tam genişlik 4:5; isim üzerine <em>bindirilmez</em> (okunurluk). Görev kartları yatay kaydırma (<code>scroll-snap</code>)</dd>
+        <dt>Etkileşim</dt><dd>Yüklemede portre hafif kayma + isim opaklıkla gelir (bir kez, 600 ms). Bölüm başlığında pirinç çizgi uzaması (scroll-driven animation, destek yoksa statik)</dd>
+        <dt>Hedef deneyim</dt><dd>“Prestij ve güven.” İlk 5 saniyede makam ve uzmanlık anlaşılır.</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>Rektör yardımcısı statüsünü doğrudan yansıtır</li><li>Basın, protokol ve kurum ziyaretçisi için ideal</li><li>Güçlü ilk izlenim, ajans işi hissi</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li><strong>Profesyonel portre olmadan çöker</strong></li><li>Yayın yoğunluğunu ikinci plana iter (arşiv sayfası şart)</li><li>Koyu zemin uzun okumaya uygun değil; yalnız hero'da</li></ul></div></div>
+    <p class="refs">Referans: <a href="https://dribbble.com/shots/18573105-University-Website-Faculty-Page">Dribbble: University Website Faculty Page</a> · <a href="https://webflow.com/templates/html/diamondlab-health-website-template">Webflow “DiamondLab”</a> (bilim insanı konumlandırması) · Üst düzey yönetici profilleri için doğrulanmış tek bir örnek siteyi henüz eklemedim; görüşme öncesi birlikte seçelim.</p>
+  </div></article>
+
+  <!-- 3 -->
+  <article class="concept" id="k3"><div class="wrap">
+    <div class="c-head"><span class="no">03</span><h2>Bülten</h2><span class="en">Editorial Academic</span><span class="pick-badge">Finalist</span></div>
+    <p class="c-idea"><strong>Soru: “Bir bilim dergisi bu profili nasıl sunardı?”</strong> Tam genişlikte serif başlık (masthead), çift çizgili kurallar, sütun ızgarası, kırmızı editoryal vurgular. Yayınlar dergi içindekiler sayfası gibi okunur.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ertugrulcam.[alan-adı] / </span></div>
+      <div class="shot"><div class="m m3">
+        <div class="top"><span>Prof. Dr. · Elektrik-Elektronik Mühendisliği</span><span>Samsun Üniversitesi</span><span>TR / EN</span></div>
+        <h3>Ertuğrul Çam</h3>
+        <div class="rule"></div>
+        <nav><span class="on">Profil</span><span>Araştırma</span><span>Yayınlar</span><span>Projeler</span><span>Tezler</span><span>Dersler</span><span>İletişim</span></nav>
+        <div class="cols">
+          <div><span class="k">01 · Profil</span><p class="drop">Rektör Yardımcısı. Doktorasını 2004'te Kırıkkale Üniversitesi'nde güç sistemlerinde yeni kontrol yöntemleri üzerine tamamladı. <span class="ex">[devamı biyografiden]</span></p></div>
+          <div><span class="k">02 · Son makale</span><p class="art">Energy Efficient Dynamic Driving Technique Modeling with Flower Pollination and Grey Wolf Optimization Algorithms in Urban Rail Transportation</p><p class="meta">Journal of Intelligent and Fuzzy Systems · 50(4) · 2026 · SCI-E</p></div>
+          <div><span class="k">03 · Görevler</span><ul><li>Rektör Yardımcısı<small>2026 –</small></li><li>Anabilim Dalı Başkanı<small>2021 –</small></li><li>Dekan, Havacılık ve Uzay Bil. F.<small>2021 – 2025</small></li></ul></div>
+        </div>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#FAF8F3">#FAF8F3</span><span style="--c:#131722">#131722</span><span style="--c:#BB001B">#BB001B</span><span style="--c:#044074">#044074</span><span style="--c:#6B6F76">#6B6F76</span><span style="--c:#E7E2D8">#E7E2D8</span></div></dd>
+        <dt>Fontlar</dt><dd><b>Newsreader</b> (değişken optik boyutlu, dergi serif'i) + <b>IBM Plex Sans</b> (gövde) + <b>IBM Plex Mono</b> (künye, yıl, cilt/sayı)</dd>
+        <dt>Ana sayfa</dt><dd>Masthead → 3 sütun (Profil / Son makale / Görevler) → “Bu sayıda”: 6 tema numaralı 01–06 → Seçilmiş yayınlar içindekiler düzeninde → Tezler “katkıda bulunanlar” → Kolofon (iletişim)</dd>
+        <dt>Menü</dt><dd>Masthead altında, mono, harf aralıklı büyük harf; aktif öğe kırmızı</dd>
+        <dt>Hero</dt><dd>İsim viewport genişliğine yayılır (<code>clamp()</code> + negatif <code>letter-spacing</code>); altında çift çizgi</dd>
+        <dt>CV sunumu</dt><dd>“Kronoloji”: dar sol sütunda yıllar (mono), sağda olaylar; tez başlıkları kenar notu (margin note)</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Kart değil künye satırı: başlık serif, yazarlar küçük, dergi italik, indeks mono rozet; yıl ara başlıkları büyük kırmızı rakam</dd>
+        <dt>Projeler · idari</dt><dd>Projeler “dosya” bölümü (program kodu mono etiket); idari görevler kolofon kutusu</dd>
+        <dt>Mobil</dt><dd>İsim iki satıra kırılır (Ertuğrul / Çam); 3 sütun tek sütuna; drop cap korunur</dd>
+        <dt>Etkileşim</dt><dd>Kural çizgilerinin soldan uzaması (<code>transform: scaleX</code>), başlıklarda kırmızı alt çizgi hover'ı</dd>
+        <dt>İleri CSS</dt><dd><code>grid-template-areas</code>, <code>subgrid</code>, <code>columns</code>, <code>initial-letter</code>/<code>::first-letter</code>, <code>text-wrap: balance</code>, <code>font-variation-settings</code></dd>
+        <dt>Hedef deneyim</dt><dd>“Okumaya davet eden, kültürlü, özgün.”</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>En özgün; hazır şablon gibi görünmez</li><li>İleri CSS dersini en iyi gösteren konsept</li><li>Uzun yayın listesine doğal uyum (dergi künyesi mantığı)</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li>Fazla “sanatsal” bulunabilir</li><li>İçeriği az bölümler boş görünür</li><li>TR/EN uzunluk farkı masthead'i zorlar</li></ul></div></div>
+    <p class="refs">Referans: <a href="https://html5up.net/editorial">HTML5 UP “Editorial”</a> (yapı) · <a href="https://www.framer.com/marketplace/templates/arita/">Framer “Arita”</a> (büyük tipografi)</p>
+  </div></article>
+
+  <!-- 4 -->
+  <article class="concept" id="k4"><div class="wrap">
+    <div class="c-head"><span class="no">04</span><h2>Laboratuvar</h2><span class="en">Research Hub</span></div>
+    <p class="c-idea"><strong>Soru: “Ne üzerinde çalışıyor ve kiminle?”</strong> Kişiden çok araştırma programı. Her tema altında yayın + proje + tez birlikte görünür. 28 projelik sanayi iş birliği profili burada en iyi anlatılır.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ertugrulcam.[alan-adı] / arastirma</span></div>
+      <div class="shot"><div class="m m4">
+        <nav><b>Prof. Dr. Ertuğrul Çam <small>Samsun Üniversitesi</small></b><span>Araştırma Alanları</span><span>Projeler</span><span>Yayınlar</span><span>Tezler &amp; Ekip</span><span>Hakkında</span></nav>
+        <h3>Araştırma alanları<sup>* öneri</sup></h3>
+        <div class="wrap4">
+          <div class="themes">
+            <div class="th"><i>T1</i><b>Yük-frekans kontrolü</b><span>Bulanık mantık ve sezgisel yöntemlerle güç sistemi kontrolü</span></div>
+            <div class="th"><i>T2</i><b>Rüzgâr ve güneş enerjisi</b><span>Potansiyel, fizibilite, kanat açısı kontrolü</span></div>
+            <div class="th"><i>T3</i><b>Sanal güç santralleri</b><span>Gün öncesi piyasası, teklif ve işletme</span></div>
+            <div class="th"><i>T4</i><b>Raylı sistemlerde verimlilik</b><span>Eco-sürüş, sürüş profili optimizasyonu</span></div>
+            <div class="th"><i>T5</i><b>Akıllı ve mikro şebekeler</b><span>IoT izleme, arıza tespiti, IEEE 2030.5</span></div>
+            <div class="th"><i>T6</i><b>Optimizasyon ve yapay zekâ</b><span>GA, YSA, sürü ve kaotik algoritmalar</span></div>
+          </div>
+          <aside><span class="k">Devam eden projeler</span><ul>
+            <li><em>TÜBİTAK 3501</em><br>Yüksek PV penetrasyonlu mikro şebekelerde batarya-hidrojen hibrit depolama<div class="bar" style="--w:15%"></div></li>
+            <li><em>TÜBİTAK 1507</em><br>Raylı sistem araçlarında olay kaydı ve eco-sürüş<div class="bar" style="--w:40%"></div></li>
+            <li><em>Resmî kurum</em><br>Yeni Nesil RTU · 2025–2027<div class="bar" style="--w:55%"></div></li>
+          </ul></aside>
+        </div>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#1C7373">#1C7373</span><span style="--c:#0F2A2A">#0F2A2A</span><span style="--c:#EEF5F4">#EEF5F4</span><span style="--c:#044074">#044074</span><span style="--c:#E8611D">#E8611D</span><span style="--c:#7FD1C8">#7FD1C8</span></div></dd>
+        <dt>Fontlar</dt><dd><b>IBM Plex Sans</b> + <b>IBM Plex Mono</b>. Mühendislik ve teknik dokümantasyon karakteri</dd>
+        <dt>Ana sayfa</dt><dd>Kompakt kimlik başlığı → 6 tema ızgarası → Devam eden projeler → Tema detay sayfaları → Yönetilen tezler → Destek veren kurumlar şeridi (logolar izinle)</dd>
+        <dt>Menü</dt><dd>Araştırma Alanları · Projeler · Yayınlar · Tezler &amp; Ekip · Hakkında · İletişim</dd>
+        <dt>Hero</dt><dd>Hero yerine doğrudan tema ızgarası: “ne çalışıyor” sorusunun cevabı ilk ekranda</dd>
+        <dt>CV sunumu</dt><dd>İkincil sayfa; klasik özgeçmiş</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Her yayına tema etiketi; tema sayfasında o temaya ait yayınlar + projeler + tezler bir arada</dd>
+        <dt>Projeler · idari</dt><dd>Durum rozeti (devam / tamamlandı), program kodu, CSS Grid ile Gantt benzeri süre çubukları</dd>
+        <dt>Mobil</dt><dd>Tema kartları 3 → 2 → 1 sütun (container query); Gantt yatay kaydırılır</dd>
+        <dt>Etkileşim</dt><dd>Tema kartında hover ile ilgili kayıt sayısı; Gantt çubukları görünür olunca büyür</dd>
+        <dt>Hedef deneyim</dt><dd>“İş birliği yapılabilir, üretken bir araştırma merkezi.”</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>Proje ve sanayi iş birliğini en iyi anlatan</li><li>Lisansüstü adaylar ve sanayi için en işlevsel</li><li>Tema yapısı SEO'ya güçlü katkı</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li>Her kaydın (~180) tema ile etiketlenmesi emek ister ve müşteri onayı gerekir</li><li>İdari kimlik geri planda kalır</li><li>İçerik bakımı en zor seçenek</li></ul></div></div>
+    <p class="refs">Referans: <a href="https://webflow.com/templates/html/laboratoryx-technology-website-template">Webflow “Laboratory X” (BRIX)</a> · <a href="https://webflow.com/templates/html/lebora-website-template">Webflow “Lebora”</a> · <a href="https://webflow.com/templates/html/scientis-website-template">Webflow “Scientis”</a></p>
+  </div></article>
+
+  <!-- 5 -->
+  <article class="concept" id="k5"><div class="wrap">
+    <div class="c-head"><span class="no">05</span><h2>Kurum</h2><span class="en">Institutional Prestige</span></div>
+    <p class="c-idea"><strong>Soru: “Üniversitenin resmî yüzü olabilir mi?”</strong> samsun.edu.tr'nin görsel dilinin doğal uzantısı: aynı değişkenler, aynı font, aynı üst araç çubuğu. Ziyaretçi kurum ekosisteminden çıktığını hissetmez.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>[alt-alan].samsun.edu.tr / ertugrul-cam</span></div>
+      <div class="shot"><div class="m m5">
+        <div class="util"><span>AVESİS</span><span>E-Posta</span><span>YÖKSİS</span><span>TR | EN</span></div>
+        <header><div class="ph logo">[Kurum logosu, izinle]</div><span>Ana Sayfa</span><span>Özgeçmiş</span><span>Akademik Faaliyetler ▾</span><span>İdari Görevler</span><span>İletişim</span></header>
+        <div class="crumb">Ana Sayfa / Akademik Kadro / <b>Prof. Dr. Ertuğrul Çam</b></div>
+        <div class="card5">
+          <div class="ph">Vesikalık<br>3:4</div>
+          <div>
+            <h3>Prof. Dr. Ertuğrul Çam</h3>
+            <p class="t">Rektör Yardımcısı</p>
+            <table>
+              <tr><td>Birim</td><td>Mühendislik ve Doğa Bilimleri Fakültesi, Elektrik-Elektronik Mühendisliği Bölümü</td></tr>
+              <tr><td>Anabilim Dalı</td><td>Elektrik Tesisleri</td></tr>
+              <tr><td>ORCID</td><td>0000-0001-6491-9225</td></tr>
+              <tr><td>Scopus ID</td><td>56127315700</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="tabs"><span class="on">Özgeçmiş</span><span>Yayınlar</span><span>Bildiriler</span><span>Projeler</span><span>Dersler</span><span>Tezler</span></div>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#044074">#044074</span><span style="--c:#002D55">#002D55</span><span style="--c:#E9EEF5">#E9EEF5</span><span style="--c:#F1F6FB">#F1F6FB</span><span style="--c:#1C7373">#1C7373</span><span style="--c:#BB001B">#BB001B</span></div><p class="note">Hepsi birebir kurum değişkeni.</p></dd>
+        <dt>Fontlar</dt><dd><b>Open Sans</b> (kurum fontu) + yalnız isim başlığında <b>Merriweather</b> (küçük bir ayrışma)</dd>
+        <dt>Ana sayfa</dt><dd>Üst araç çubuğu → logo + menü → breadcrumb → profil künye kartı → sekmeli içerik → haber/duyuru → kurum footer'ı</dd>
+        <dt>Menü</dt><dd>Ana Sayfa · Özgeçmiş · Akademik Faaliyetler ▾ (Yayınlar, Bildiriler, Projeler, Tezler, Dersler) · İdari Görevler · İletişim</dd>
+        <dt>Hero</dt><dd>Hero yok, künye kartı var: fotoğraf + bilgi tablosu</dd>
+        <dt>CV sunumu</dt><dd>Erişilebilir ARIA sekmeleri (<code>role="tablist"</code>), her sekmede tablo</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Sıralanabilir tablo: No · Künye · Yıl · İndeks</dd>
+        <dt>Projeler · idari</dt><dd>Tablolar; idari görevler ayrı sekme</dd>
+        <dt>Mobil</dt><dd>Sekmeler akordeona dönüşür; tablolar kart görünümüne</dd>
+        <dt>Etkileşim</dt><dd>Yalnız sekme alt çizgisinin kayması</dd>
+        <dt>Hedef deneyim</dt><dd>“Resmî, tanıdık, güvenli.”</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>Onayı en kolay, riski en düşük</li><li>Kurumsal tutarlılık tam</li><li>Üniversite sunucusunda barınmaya en uygun</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li>“AVESİS'in daha güzel kopyası” algısı: sitenin varlık sebebi zayıflar</li><li>Kişisel marka yok</li><li>Logo kullanım izni gerekir; tasarım becerinizi en az gösteren seçenek</li></ul></div></div>
+    <p class="refs">Referans: <a href="https://samsun.edu.tr/">samsun.edu.tr</a> · <a href="https://avesis.samsun.edu.tr/ertugrul.cam">Mevcut AVESİS profili</a> · <a href="https://dribbble.com/shots/18573105-University-Website-Faculty-Page">Dribbble: University Website Faculty Page</a></p>
+  </div></article>
+
+  <!-- 6 -->
+  <article class="concept" id="k6"><div class="wrap">
+    <div class="c-head"><span class="no">06</span><h2>Akım</h2><span class="en">Contemporary Portfolio</span></div>
+    <p class="c-idea"><strong>Soru: “Disiplinin kendisi görsel dil olabilir mi?”</strong> Elektrik mühendisliğinin imgeleri: alternatif akım dalga formu, şebeke ızgarası, akış çizgileri. Koyu, dinamik, çağdaş; içerik akademik ciddiyette kalır.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ertugrulcam.[alan-adı] / </span></div>
+      <div class="shot"><div class="m m6">
+        <nav><b>E. Çam</b><span>Araştırma</span><span>Projeler</span><span>Yayınlar</span><span>Özgeçmiş</span><span class="cta">İletişim</span></nav>
+        <p class="k">// Prof. Dr. · Elektrik-Elektronik Mühendisliği</p>
+        <h3>Ertuğrul Çam</h3>
+        <p class="sub">Samsun Üniversitesi Rektör Yardımcısı</p>
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 40 0, 85 0, 125 50 S 210 100, 250 50 S 335 0, 375 50 S 460 100, 500 50 S 585 0, 625 50 S 710 100, 750 50 S 835 0, 875 50 S 960 100, 1000 50"/></svg>
+        <div class="line"><ol>
+          <li><b>1996</b>Araştırma Görevlisi</li>
+          <li><b>2004</b>Doktora · Yrd. Doç.</li>
+          <li><b>2012</b>Doçent</li>
+          <li><b>2017</b>Profesör</li>
+          <li><b>2021</b>Dekan · Samsun Ü.</li>
+          <li><b>2026</b>Rektör Yardımcısı</li>
+        </ol></div>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#0B1426">#0B1426</span><span style="--c:#13213A">#13213A</span><span style="--c:#2962FF">#2962FF</span><span style="--c:#3DD6C6">#3DD6C6</span><span style="--c:#E6EDF7">#E6EDF7</span><span style="--c:#044074">#044074</span></div><p class="note"><code>#2962FF</code> kurumun “--color-blue” değişkeni; <code>#3DD6C6</code> kurum yeşilinin (<code>#1C7373</code>) parlak türevi.</p></dd>
+        <dt>Fontlar</dt><dd><b>Sora</b> (geometrik başlık) + <b>Inter</b> (gövde) + <b>JetBrains Mono</b> (yıllar, veri)</dd>
+        <dt>Ana sayfa</dt><dd>Hero + dalga → Kariyer hattı 1996–2026 → Temalar yatay kaydırma → Projeler “bento grid” → Son yayınlar → İletişim</dd>
+        <dt>Menü</dt><dd>Yüzen, cam efektli hap menü (<code>backdrop-filter</code>); mobilde tam ekran <code>&lt;dialog&gt;</code></dd>
+        <dt>Hero</dt><dd>Gradyan isim, arkada CSS ızgara deseni, SVG sinüs dalgası <code>stroke-dashoffset</code> ile çizilir</dd>
+        <dt>CV sunumu</dt><dd>Yatay kariyer hattı (tamamı CV verisi), tıklayınca detay paneli</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Koyu kartlar, hover'da yükselme; açık tema anahtarı ile okuma modu</dd>
+        <dt>Projeler · idari</dt><dd>Bento grid: büyük hücrede 1001/3501, küçüklerde 1507'ler</dd>
+        <dt>Mobil</dt><dd>Kariyer hattı dikeye döner; dalga sadeleşir; <code>prefers-reduced-motion</code>'da tüm animasyon kapanır</dd>
+        <dt>Etkileşim</dt><dd>Dalga çizimi, scroll-driven reveal, View Transitions, bento hover</dd>
+        <dt>Hedef deneyim</dt><dd>“Yenilikçi, enerji dolu, teknolojiyle iç içe.”</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>En akılda kalıcı ve çağdaş</li><li>Disiplinle (enerji) özgün bağ kurar</li><li>Animasyon ve modern CSS gösterimi çok güçlü</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li>Rektör yardımcısı için “teknoloji girişimi” havası riski</li><li>Koyu tema uzun listelerde yorucu</li><li>Performans/erişilebilirlik testi en çok bu konseptte gerekir</li></ul></div></div>
+    <p class="refs">Referans: <a href="https://www.awwwards.com/sites/nasa-genelab-1">Awwwards: NASA GeneLab (Site of the Day, 2015)</a> · <a href="https://www.lyonandlyon.co.uk/blog/bright-biotech-wins-awwwards-site-of-the-day">Bright Biotech (Awwwards SOTD)</a> · <a href="https://www.framer.com/marketplace/templates/mindfolio/">Framer “Mindfolio”</a></p>
+  </div></article>
+
+  <!-- 7 -->
+  <article class="concept" id="k7"><div class="wrap">
+    <div class="c-head"><span class="no">07</span><h2>Endeks</h2><span class="en">Data-Rich Academic Profile</span><span class="pick-badge">Finalist</span></div>
+    <p class="c-idea"><strong>Soru: “180'i aşkın kaydı nasıl yormadan taratırız?”</strong> Site bir akademik veri tabanı arayüzü gibi davranır: arama, filtre, sayaçlar, yıllara göre üretim grafiği. Bilgi yoğunluğu problemine en doğrudan çözüm.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ertugrulcam.[alan-adı] / yayinlar?indeks=sci</span></div>
+      <div class="shot"><div class="m m7">
+        <aside>
+          <b class="n">Prof. Dr. Ertuğrul Çam</b><small>Rektör Yardımcısı · Samsun Ü.</small>
+          <p class="k">Tür</p><ul><li class="on">Makale <span>80</span></li><li>Bildiri <span>49</span></li><li>Proje <span>28</span></li><li>Tez <span>24</span></li></ul>
+          <p class="k">İndeks</p><ul><li class="on">SCI-Expanded <span>26</span></li><li>Scopus <span>10</span></li><li>TR Dizin <span>25</span></li><li>Hakemli <span>19</span></li></ul>
+        </aside>
+        <main>
+          <div class="search"><span>Başlık, dergi veya ortak yazar ara…</span><kbd>/</kbd></div>
+          <div class="kp"><div><b>133</b>Yayın</div><div><b>1.922</b>Atıf · Scopus</div><div><b>21</b>h-indeks</div><div><b>28</b>Proje</div></div>
+          <div class="low">
+            <div class="box"><p class="k">SCI-Expanded · 26 sonuç</p>
+              <div class="row"><em class="s">2026</em>Energy Efficient Dynamic Driving Technique Modeling … Urban Rail Transportation</div>
+              <div class="row"><em class="s">2023</em>Risk-based Optimal Bidding and Operational Scheduling of a Virtual Power Plant …</div>
+              <div class="row"><em class="s">2022</em>Actual-time modeling of a subway vehicle and optimal driving management …</div>
+              <div class="row"><em class="s">2021</em>Energy efficiency in rail systems with coasting control method …</div>
+            </div>
+            <div class="box"><p class="k">Makale / yıl (CV kaydı)</p>
+              <div class="bars" id="miniBars"></div>
+              <div class="axis"><span>2002</span><span>2014</span><span>2026</span></div>
+            </div>
+          </div>
+        </main>
+      </div></div></div>
+    <div class="spec">
+      <dl>
+        <dt>Renk paleti</dt><dd><div class="pal"><span style="--c:#F1F6FB">#F1F6FB</span><span style="--c:#FFFFFF">#FFFFFF</span><span style="--c:#044074">#044074</span><span style="--c:#1C7373">#1C7373</span><span style="--c:#E8611D">#E8611D</span><span style="--c:#BB001B">#BB001B</span></div><p class="note">Veri serisi renklerinin tamamı kurum paletinden.</p></dd>
+        <dt>Fontlar</dt><dd><b>Inter</b> (<code>font-variant-numeric: tabular-nums</code> ile hizalı rakamlar) + <b>JetBrains Mono</b> (ID, yıl)</dd>
+        <dt>Ana sayfa</dt><dd>Profil şeridi → KPI kartları → Arama → Sol filtre + sonuç listesi → Yıllık üretim grafiği → Ortak çalışma / tez listesi</dd>
+        <dt>Menü</dt><dd>Genel Bakış · Yayınlar · Bildiriler · Projeler · Tezler · Dersler · Özgeçmiş · İndir (PDF / BibTeX)</dd>
+        <dt>Hero</dt><dd>“Genel bakış” panosu; her metrikte kaynak ve tarih</dd>
+        <dt>CV sunumu</dt><dd>Her bölüm filtrelenebilir koleksiyon; filtre durumu URL'de, paylaşılabilir</dd>
+      </dl>
+      <dl>
+        <dt>Yayınlar</dt><dd>Tür · indeks · yıl aralığı · tema filtresi, Türkçe karakter duyarsız arama, sıralama, künye/BibTeX kopyala, DOI</dd>
+        <dt>Projeler · idari</dt><dd>Tablo + destek kaynağı filtresi; idari görevler zaman çizelgesi</dd>
+        <dt>Mobil</dt><dd>Filtre paneli alttan açılan <code>&lt;dialog&gt;</code>; KPI 2×2; tablolar karta dönüşür</dd>
+        <dt>Etkileşim</dt><dd>Filtrede liste yeniden sıralanırken View Transitions; grafikte çubuk geçişi</dd>
+        <dt>Dayanıklılık</dt><dd>Progressive enhancement: JS kapalıyken tam liste statik HTML olarak görünür; JS yalnız filtre ekler</dd>
+        <dt>Hedef deneyim</dt><dd>“Hepsi burada, hepsi bulunabilir.”</dd>
+      </dl>
+    </div>
+    <div class="pm"><div class="plus"><h4 class="h">Avantajlar</h4><ul><li>Bilgi yoğunluğuna en doğrudan çözüm</li><li>JavaScript becerinizi de gösterir</li><li>Veri büyüdükçe ölçeklenir</li></ul></div>
+      <div class="minus"><h4 class="h">Dezavantajlar</h4><ul><li>Tek başına “soğuk”: kişilik ve makam vurgusu zayıf</li><li>Veri temizliği (mükerrerler) ön şart</li><li>Geliştirmesi en uzun konsept</li></ul></div></div>
+
+    <h3 class="h">Çalışan mini prototip: CV'deki 80 makale kaydının tamamı ile</h3>
+    <p class="small muted">Bu demo, Endeks konseptinin gerçek veriyle uygulanabilir olduğunu göstermek için eklendi. Liste kısmında başlık araması için örnek olarak 12 makale başlığı yüklendi; grafik ve sayaçlar 80 kaydın tamamından hesaplanıyor.</p>
+    <div class="demo" id="demo">
+      <div>
+        <fieldset><legend>İndeks</legend>
+          <label><span style="all:unset"><input type="checkbox" value="S" checked> SCI-Expanded</span><span data-c="S"></span></label>
+          <label><span style="all:unset"><input type="checkbox" value="Sc" checked> Scopus + TR Dizin</span><span data-c="Sc"></span></label>
+          <label><span style="all:unset"><input type="checkbox" value="T" checked> TR Dizin</span><span data-c="T"></span></label>
+          <label><span style="all:unset"><input type="checkbox" value="H" checked> Hakemli dergi</span><span data-c="H"></span></label>
+        </fieldset>
+      </div>
+      <div>
+        <input type="search" id="q" placeholder="Başlıkta ara (ör. rüzgar, virtual, raylı)…" aria-label="Makale başlığında ara">
+        <div class="chart" id="chart" aria-label="Yıllara göre makale sayısı"></div>
+        <div class="chart-x"><span>2002</span><span>2010</span><span>2018</span><span>2026</span></div>
+        <p class="result-count" id="rc"></p>
+        <ul class="pubs" id="list"></ul>
+      </div>
+    </div>
+    <p class="refs">Referans: <a href="https://hugoblox.com/templates/academic-cv">Hugo Blox “Academic CV”</a> (yayın türü filtresi + arama) · <a href="https://github.com/riponcm/acadpro">AcadPro</a> (tek <code>data.json</code> kaynağı) · <a href="https://www.awwwards.com/sites/nasa-genelab-1">NASA GeneLab</a> (veri yoğun bilim sitesi)</p>
+  </div></article>
+</div>
+
+<!-- ========== 6. KARŞILAŞTIRMA ========== -->
+<section class="block" id="karsilastirma">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">06</span><h2>Karşılaştırma tablosu</h2>
+      <p>Puanlar 1–5 arası ve benim değerlendirmem. “Zorluk” sütununda yüksek puan = daha zor.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Konsept</th><th>Hedeflenen deneyim</th><th>Yoğunluk yönetimi</th><th>Kurumsal uyum</th><th>Makam vurgusu</th><th>Özgünlük</th><th>İleri CSS gösterimi</th><th>Zorluk</th><th>Fotoğraf bağımlılığı</th></tr></thead>
+      <tbody>
+        <tr><td><b>01 Kürsü</b></td><td>Sakin, güvenilir, hızlı</td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●●<s>●</s></td><td class="dots">●●<s>●●●</s></td><td class="dots">●●<s>●●●</s></td><td class="dots">●●●<s>●●</s></td><td class="dots">●●<s>●●●</s></td><td>Orta</td></tr>
+        <tr class="pick"><td><b>02 Makam</b></td><td>Prestij ve güven</td><td class="dots">●●<s>●●●</s></td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●●●</td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●<s>●●</s></td><td>Çok yüksek</td></tr>
+        <tr class="pick"><td><b>03 Bülten</b></td><td>Okumaya davet eden, özgün</td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td class="dots">●●●●<s>●</s></td><td>Düşük</td></tr>
+        <tr><td><b>04 Laboratuvar</b></td><td>Üretken araştırma merkezi</td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●<s>●●</s></td><td class="dots">●<s>●●●●</s></td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●●<s>●</s></td><td>Düşük</td></tr>
+        <tr><td><b>05 Kurum</b></td><td>Resmî, tanıdık, güvenli</td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●●●</td><td class="dots">●●●<s>●●</s></td><td class="dots">●<s>●●●●</s></td><td class="dots">●●<s>●●●</s></td><td class="dots">●●<s>●●●</s></td><td>Orta</td></tr>
+        <tr><td><b>06 Akım</b></td><td>Yenilikçi, enerjik</td><td class="dots">●●<s>●●●</s></td><td class="dots">●●<s>●●●</s></td><td class="dots">●●<s>●●●</s></td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td>Orta</td></tr>
+        <tr class="pick"><td><b>07 Endeks</b></td><td>Hepsi burada, hepsi bulunabilir</td><td class="dots">●●●●●</td><td class="dots">●●●●<s>●</s></td><td class="dots">●●<s>●●●</s></td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●●●</td><td>Düşük</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ========== 7. İLK 3 ========== -->
+<section class="block" id="ilk3">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">07</span><h2>En güçlü üç konsept ve gerekçeleri</h2>
+      <p>Seçim ölçütü: projenin üç asıl problemini (yoğunluk, çift kimlik, ayırt edicilik) en iyi çözen ve sizin İleri CSS yetkinliğinizi gösterebilen konseptler.</p></div>
+    <div class="grid g3">
+      <div class="card"><h4 class="h">1 · Makam (Executive)</h4><p><strong>Çözdüğü problem: çift kimlik.</strong> Müşteri bir rektör yardımcısı; sitenin ilk ekranı bunu taşımazsa “neden kişisel site?” sorusu cevapsız kalır. Riski fotoğraf: profesyonel portre şartı görüşmede netleşmeli.</p></div>
+      <div class="card"><h4 class="h">2 · Endeks (Data-Rich)</h4><p><strong>Çözdüğü problem: yoğunluk.</strong> 80 makale + 49 bildiri + 28 proje + 24 tez ancak filtre ve aramayla kullanışlı olur. Tek başına soğuk; ama arşiv sayfaları için rakipsiz.</p></div>
+      <div class="card"><h4 class="h">3 · Bülten (Editorial)</h4><p><strong>Çözdüğü problem: ayırt edicilik.</strong> Hazır şablon görünümünden en uzak konsept; grid, subgrid, tipografi ile dersin kapsamını en iyi gösterir. Fotoğraf yoksa bile ayakta kalır.</p></div>
+    </div>
+    <div class="callout red"><strong>Danışman önerisi: hibrit.</strong> Ana sayfa ve “Hakkında / Yönetim” sayfaları <em>Makam</em> diliyle, Yayınlar / Projeler / Tezler arşivleri <em>Endeks</em> mantığıyla. İkisi aynı tasarım token'larını paylaşırsa tek bir site gibi görünür. Fotoğraf çekimi mümkün değilse ana sayfa yönü <em>Bülten</em> olur. Güvenli yedek: <em>Kurum</em> (müşteri resmî görünüm isterse).</div>
+  </div>
+</section>
+
+<!-- ========== 8. TEKNOLOJİ ========== -->
+<section class="block" id="teknoloji">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">08</span><h2>Teknik yaklaşım</h2>
+      <p>İlke: <strong>CSS'i gizleyen değil, gösteren</strong> bir yığın. 7 prototip aşaması için framework yok; final site için tek bir statik site aracı.</p></div>
+
+    <div class="grid g2">
+      <div class="card"><h4 class="h">Aşama A — 7 ana sayfa prototipi</h4><ul>
+        <li><b>HTML5 + SCSS + vanilla JS</b>, ortak <code>data/*.json</code></li>
+        <li>Her konsept aynı içerik modelini kullanır, yalnız tema token'ları ve düzen değişir</li>
+        <li>Kurulum: Node + <code>sass --watch</code> (ya da VS Code Live Sass Compiler)</li>
+      </ul></div>
+      <div class="card"><h4 class="h">Aşama B — Seçilen tasarımın tam sitesi</h4><ul>
+        <li><b>Astro</b> önerim (listenizde yok, gerekçesi altta): statik çıktı, içerik koleksiyonları, varsayılan 0 KB JS, SEO dostu</li>
+        <li>React biliyorsanız ve hocanız bekliyorsa: <b>Next.js (static export)</b> da olur, ama bu proje için fazlası</li>
+        <li>Barındırma: GitHub Pages / Netlify / Vercel (ücretsiz) veya üniversite sunucusu <span class="tag warn">SORU</span></li>
+      </ul></div>
+    </div>
+
+    <h3 class="h">Kütüphane kararları</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Araç</th><th>Karar</th><th>Ne işe yarar / neden</th><th>Nerede</th><th>Alternatif</th><th>Öğrenmeniz gereken</th></tr></thead>
+      <tbody>
+        <tr><td><b>HTML5</b></td><td><span class="tag real">EVET</span></td><td>Anlamsal yapı: <code>header/nav/main/article/section</code>, <code>&lt;dl&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>. SEO ve erişilebilirliğin temeli</td><td>Her yer</td><td>—</td><td>Başlık hiyerarşisi, landmark'lar, ARIA'yı ne zaman kullanmamak gerektiği</td></tr>
+        <tr><td><b>CSS3 (modern)</b></td><td><span class="tag real">EVET</span></td><td>Dersin kalbi. Aşağıdaki özellik listesi bu projede gerçek ihtiyaç karşılığı kullanılır</td><td>Her yer</td><td>—</td><td>Kaskad, özgüllük, <code>@layer</code>, Grid, container queries</td></tr>
+        <tr><td><b>SCSS</b></td><td><span class="tag real">EVET</span></td><td>Dosya bölme (<code>@use</code>), mixin (ör. breakpoint), döngüyle tema üretimi. Renk/boşluk için <em>CSS değişkeni</em> kullanın, SCSS değişkeni değil (çalışma zamanında tema değişimi için)</td><td>Stil mimarisi</td><td>Saf CSS + native nesting</td><td><code>@use/@forward</code>, mixin, <code>@each</code>; SCSS ve CSS değişkeni farkı</td></tr>
+        <tr><td><b>JavaScript</b></td><td><span class="tag real">EVET (az)</span></td><td>Filtre/arama, menü, menü opaklığı. Progressive enhancement: JS yoksa içerik yine görünür</td><td>Endeks arşivi, menü</td><td>—</td><td><code>fetch</code>, <code>Array.filter</code>, <code>URLSearchParams</code>, <code>IntersectionObserver</code>, <code>localeCompare('tr')</code></td></tr>
+        <tr><td><b>Astro</b></td><td><span class="tag prop">ÖNERİ</span></td><td>Bileşen bazlı yazıp saf HTML üretir; JSON/Markdown içerikleri tip güvenli okur; JS yalnız gereken bileşene gider</td><td>Final site</td><td>Next.js, Eleventy</td><td>.astro bileşeni, content collections, <code>client:visible</code></td></tr>
+        <tr><td><b>React / Next.js</b></td><td><span class="tag warn">GEREKSİZ</span></td><td>Uygulama durumu yoğun projeler için. Bu site %95 statik içerik; React, JS yükü ve karmaşıklık ekler</td><td>—</td><td>Astro (gerekirse React adası içinde)</td><td>—</td></tr>
+        <tr><td><b>Tailwind CSS</b></td><td><span class="tag warn">HAYIR</span></td><td>Hızlı ama CSS'i yardımcı sınıflara gömer; İleri CSS dersinde yazdığınız CSS görünmez olur</td><td>—</td><td>Kendi token sisteminiz</td><td>(Kariyer için ayrıca öğrenmeye değer)</td></tr>
+        <tr><td><b>Bootstrap</b></td><td><span class="tag warn">HAYIR</span></td><td>Görsel olarak “Bootstrap sitesi” kokar; özgünlük hedefine ters</td><td>—</td><td>CSS Grid</td><td>—</td></tr>
+        <tr><td><b>Framer Motion</b></td><td><span class="tag warn">HAYIR</span></td><td>Yalnız React ile çalışır; bu projedeki animasyonlar CSS transition, keyframes, View Transitions ve scroll-driven animations ile yapılabilir</td><td>—</td><td>Saf CSS; gerekirse Motion One</td><td>CSS animasyon zamanlaması, <code>prefers-reduced-motion</code></td></tr>
+        <tr><td><b>Lucide Icons</b></td><td><span class="tag real">EVET</span></td><td>Tutarlı, hafif, açık kaynak SVG ikonlar; yalnız kullandığınız ikonlar paketlenir</td><td>Menü, iletişim, dosya/indirme, harici bağlantı</td><td>Phosphor, Heroicons</td><td>Inline SVG, <code>currentColor</code>, <code>aria-hidden</code></td></tr>
+        <tr><td><b>Pagefind</b> (ops.)</td><td><span class="tag prop">ÖNERİ</span></td><td>Statik site için derleme anında arama indeksi; sunucu gerekmez</td><td>Final site genel arama</td><td>Fuse.js, düz JS</td><td>Build sonrası indeksleme</td></tr>
+      </tbody></table></div>
+
+    <h3 class="h">İleri CSS: projede gerçek karşılığı olan özellikler</h3>
+    <div class="grid g3">
+      <div class="card"><h4 class="h">Mimari</h4><ul><li><code>@layer</code> ile kaskad katmanları</li><li>Tasarım token'ları: CSS özel özellikleri</li><li>Tema değişimi: tek <code>[data-theme]</code> ile 7 konsept</li><li><code>color-mix()</code> ile türetilmiş tonlar</li></ul></div>
+      <div class="card"><h4 class="h">Düzen</h4><ul><li>CSS Grid + <code>grid-template-areas</code></li><li><code>subgrid</code> (künye satırları hizası)</li><li>Container queries (kart bileşenleri)</li><li><code>clamp()</code> ile akışkan tipografi</li><li>Mantıksal özellikler (TR/EN, ileride RTL)</li></ul></div>
+      <div class="card"><h4 class="h">Etkileşim ve çıktı</h4><ul><li><code>:has()</code> ile JS'siz durum stilleri</li><li>View Transitions API</li><li>Scroll-driven animations (aşamalı)</li><li><code>@media print</code> ile PDF CV</li><li><code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code></li></ul></div>
+    </div>
+    <p class="note">Bu raporun kendisi de bu tekniklerle yazıldı: önizlemeler <code>container-type: inline-size</code> + <code>cqw</code> birimleriyle ölçekleniyor, stiller <code>@layer</code> ile katmanlı.</p>
+  </div>
+</section>
+
+<!-- ========== 9. REFERANSLAR ========== -->
+<section class="block" id="referanslar">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">09</span><h2>Şablon ve referans araştırması</h2>
+      <p>Bağlantılar 1 Aralık 2026'da web aramasıyla bulundu. Fiyat ve lisans bilgileri arama sonuçlarındaki listelemelerden alındı; satın almadan veya kullanmadan önce sayfanın kendisinde teyit edin.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Kaynak</th><th>Teknoloji</th><th>Ücret</th><th>Kaynak kod</th><th>Güçlü yönü</th><th>Bu projeye uyarlanacak</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a> · GitHub</td><td>Jekyll</td><td>Ücretsiz (MIT)</td><td>Açık</td><td>En yaygın akademik şablon (~17 bin yıldız); yayın/konuşma/ders koleksiyonları</td><td>İçerik türlerinin ayrımı, URL yapısı</td></tr>
+        <tr><td><a href="https://github.com/alshedivat/al-folio">al-folio</a> · GitHub</td><td>Jekyll + jekyll-scholar</td><td>Ücretsiz (MIT)</td><td>Açık</td><td>Sade, temiz tipografi; BibTeX'ten yayın listesi</td><td>Kürsü tipografi dengesi; BibTeX iş akışı</td></tr>
+        <tr><td><a href="https://hugoblox.com/templates/academic-cv">Hugo Blox · Academic CV</a></td><td>Hugo</td><td>Ücretsiz + Premium</td><td>Açık (<a href="https://github.com/HugoBlox/hugo-theme-academic-cv">GitHub</a>)</td><td>Yayın türü filtresi, arama, yıl gruplama</td><td>Endeks filtre mantığı</td></tr>
+        <tr><td><a href="https://github.com/riponcm/acadpro">AcadPro</a> · GitHub</td><td>Saf HTML/CSS/JS</td><td>Ücretsiz (lisansı teyit edin)</td><td>Açık</td><td>Framework'süz; tüm içerik tek <code>data.json</code></td><td>Prototip aşaması veri mimarisi</td></tr>
+        <tr><td><a href="https://www.framer.com/marketplace/templates/scholar/">Framer · Scholar</a></td><td>Framer</td><td>Ücretli</td><td>Dışa aktarım yok</td><td>Profesörlere özel; yayın, eğitim zaman çizelgesi, CV indirme</td><td>Bölüm sıralaması ve CV indirme akışı (yalnız ilham)</td></tr>
+        <tr><td><a href="https://www.framer.com/marketplace/templates/tenure/">Framer · Tenure</a> / <a href="https://www.framer.com/marketplace/templates/tenure-lite/">Tenure Lite</a></td><td>Framer</td><td>Ücretli / Ücretsiz</td><td>Dışa aktarım yok</td><td>Öğretim ve araştırmaya eşit ağırlık</td><td>Dersler ve tezler bölümü kurgusu</td></tr>
+        <tr><td><a href="https://www.framer.com/marketplace/templates/mindfolio/">Framer · Mindfolio</a></td><td>Framer</td><td>Ücretsiz</td><td>Dışa aktarım yok</td><td>Araştırmacı/mühendis için çağdaş dil</td><td>Akım konsepti hareket dili</td></tr>
+        <tr><td><a href="https://webflow.com/templates/html/laboratoryx-technology-website-template">Webflow · Laboratory X</a> (BRIX)</td><td>Webflow</td><td>Ücretli (listede ~129 $)</td><td>Kısıtlı dışa aktarım</td><td>26+ sayfa; ekip ve makale CMS'i</td><td>Laboratuvar tema/proje sayfaları</td></tr>
+        <tr><td><a href="https://webflow.com/templates/html/lebora-website-template">Webflow · Lebora</a></td><td>Webflow</td><td>Ücretli</td><td>Kısıtlı dışa aktarım</td><td>Bağımsız araştırmacıya uygun ölçek</td><td>Tek araştırmacı odaklı düzen</td></tr>
+        <tr><td><a href="https://html5up.net/editorial">HTML5 UP · Editorial</a></td><td>HTML/SCSS/JS</td><td>Ücretsiz (CC BY 3.0, footer atfı zorunlu)</td><td>Açık</td><td>Temiz SCSS yapısı, kenar çubuklu editoryal düzen</td><td>SCSS dosya organizasyonu örneği</td></tr>
+        <tr><td><a href="https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template">BootstrapMade · iPortfolio</a></td><td>Bootstrap 5</td><td>Ücretsiz (atıf bağlantısı ile)</td><td>Açık</td><td>Hızlı CV/portfolyo kurulumu</td><td><strong>Önerilmez</strong>: çok yaygın, özgünlük düşük. Yalnız bölüm listesi için bakın</td></tr>
+        <tr><td><a href="https://themeforest.net/search/professor">ThemeForest · “professor” araması</a></td><td>HTML / WordPress</td><td>Ücretli (≈17–59 $)</td><td>Satın alınca</td><td>Çok sayıda hazır akademik tema</td><td>Satın alma önermiyorum; karşılaştırma için gezilebilir</td></tr>
+        <tr><td><a href="https://dribbble.com/shots/18573105-University-Website-Faculty-Page">Dribbble · University Faculty Page</a></td><td>Tasarım görseli</td><td>—</td><td>Yok</td><td>Akademik kadro sayfası hiyerarşisi</td><td>Makam/Kurum künye düzeni</td></tr>
+        <tr><td><a href="https://www.awwwards.com/sites/nasa-genelab-1">Awwwards · NASA GeneLab</a></td><td>Canlı site</td><td>—</td><td>Yok</td><td>Veri yoğun bilim içeriğinin ödüllü sunumu</td><td>Endeks/Akım veri görselleştirme dili</td></tr>
+      </tbody></table></div>
+    <div class="callout"><strong>Dürüst not:</strong> Behance aramasında doğrudan bu projeye uyan, doğrulanabilir bir akademik portfolyo çalışması bulamadım; bu yüzden listeye koymadım. Görüşme öncesi Behance'te <em>“faculty profile”</em>, <em>“university leadership”</em> aramalarıyla birlikte 2–3 örnek seçmenizi öneririm.</div>
+  </div>
+</section>
+
+<!-- ========== 10. YOL HARİTASI ========== -->
+<section class="block" id="yolharitasi">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">10</span><h2>Yol haritası</h2>
+      <p>7 konseptin hepsini tam sayfa yüksek sadakatle kodlamak, ilk onaydan önce zaman israfıdır. Önerim: ilk görüşmede 7'si bu rapordaki düzeyde, 3 finalist ise tıklanabilir ana sayfa olarak sunulsun.</p></div>
+    <ol class="steps">
+      <li><h4>Aşama 1 · Araştırma ve konsept <span class="tag real">TAMAM</span></h4><p class="small">Bu rapor.</p></li>
+      <li><h4>Aşama 2 · İçerik modeli (≈1 hafta)</h4><p class="small">AVESİS/ORCID'den BibTeX/Excel al → <code>profile.json, roles.json, publications.json, proceedings.json, projects.json, theses.json, courses.json</code>. Mükerrerleri temizle, DOI ekle. Her kayda <code>"kaynak": "cv" | "ornek"</code> alanı: gerçek ve örnek içerik kodda da ayrılır.</p></li>
+      <li><h4>Aşama 3 · Ortak altyapı (≈1 hafta)</h4><p class="small"><code>_tokens.scss</code> (renk, tip ölçeği, boşluk), reset, <code>@layer</code> düzeni, ortak bileşenler: künye satırı, indeks rozeti, metrik kartı, sekme, zaman çizelgesi. Her konsept yalnız token ve düzen dosyasını değiştirir.</p></li>
+      <li><h4>Aşama 4 · Finalist ana sayfalar (≈2 hafta)</h4><p class="small">Sırayla: <b>Makam → Endeks → Bülten</b>. Her biri masaüstü + mobil, gerçek JSON verisiyle, Lighthouse ve axe kontrolünden geçmiş.</p></li>
+      <li><h4>Aşama 5 · Kalan 4 konsept (≈1 hafta, düşük sadakat)</h4><p class="small">Kürsü, Laboratuvar, Kurum, Akım: yalnız ilk ekran + 1 bölüm. Müşteri isterse yükseltilir.</p></li>
+      <li><h4>Aşama 6 · Sunum ve seçim</h4><p class="small">Aşağıdaki akışla. Çıktı: yazılı (e-posta) tasarım onayı.</p></li>
+      <li><h4>Aşama 7 · Tam site</h4><p class="small">Astro'ya taşıma, alt sayfalar, arşiv filtreleri, PDF CV, İngilizce sürüm, schema.org, site haritası.</p></li>
+      <li><h4>Aşama 8 · Kalite ve yayın</h4><p class="small">WCAG 2.2 AA testi, cihaz testleri (iOS Safari dahil), Lighthouse ≥ 95, alan adı / barındırma, müşteriye içerik güncelleme kılavuzu.</p></li>
+    </ol>
+    <h3 class="h">Önerilen klasör yapısı (prototip aşaması)</h3>
+<pre style="background:#0f1a2b;color:#d6e2f2;padding:1.2rem 1.4rem;border-radius:12px;overflow:auto;font:400 .82rem/1.6 var(--mono)">akademik-portfolyo/
+├─ data/            # tek içerik kaynağı (CV'den, temizlenmiş)
+│  ├─ profile.json  roles.json  publications.json  projects.json …
+├─ scss/
+│  ├─ _tokens.scss  _reset.scss  _layers.scss
+│  ├─ components/   # _citation.scss _badge.scss _timeline.scss _tabs.scss
+│  └─ concepts/     # _makam.scss _endeks.scss _bulten.scss … (yalnız token + düzen)
+├─ js/              # filter.js  menu.js  (modül, bağımlılıksız)
+├─ concepts/
+│  ├─ 02-makam/index.html
+│  ├─ 07-endeks/index.html
+│  └─ 03-bulten/index.html …
+└─ assets/          # portre, logo (izinli), ikonlar</pre>
+    <div class="callout green"><strong>Açıkça belirtmem gereken eksikler:</strong> (1) Proje sahipliği için her kütüphane ve CSS özelliğini sözlü savunabilmelisiniz. Özellikle <code>@layer</code>, container queries, <code>:has()</code> ve View Transitions'ı küçük örneklerle ayrıca çalışın. (2) Veriyi elle kopyalamak hem hataya hem zaman kaybına yol açar; BibTeX → JSON dönüşümünü küçük bir script ile yapmayı öğrenin. (3) Fotoğraf olmadan Makam konsepti sunulamaz; çekimi erkenden planlayın.</div>
+  </div>
+</section>
+
+<!-- ========== 11. GÖRÜŞME ========== -->
+<section class="block" id="gorusme">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">11</span><h2>İlk müşteri görüşmesine hazırlık</h2>
+      <p>Prof. Dr. Çam'ın zamanı kısıtlı: soruları önceden e-postayla gönderin, görüşmede yalnız kararları alın.</p></div>
+
+    <div class="grid g2">
+      <div class="card"><h4 class="h">Müşteriye sorulacak sorular</h4>
+        <h4 class="h" style="margin-top:.8rem">Strateji</h4><ul class="check">
+          <li>Sitenin birincil kitlesi kim: öğrenciler, araştırmacılar, sanayi, basın?</li>
+          <li>İlk ekranda hangisi öne çıksın: rektör yardımcılığı mı, araştırmacı kimliği mi?</li>
+          <li>Beğendiğiniz ve beğenmediğiniz 2–3 web sitesi var mı?</li>
+          <li>Site Türkçe ve İngilizce mi olmalı?</li></ul>
+        <h4 class="h" style="margin-top:.8rem">Kurumsal</h4><ul class="check">
+          <li>Kişisel alan adı mı, samsun.edu.tr alt alanı mı? Bilgi İşlem politikası?</li>
+          <li>Üniversite logosu ve renkleri için Kurumsal İletişim onayı gerekiyor mu?</li>
+          <li>İletişim kanalı: doğrudan e-posta mı, özel kalem mi?</li></ul>
+        <h4 class="h" style="margin-top:.8rem">İçerik</h4><ul class="check">
+          <li>Öne çıkarılacak 5–6 yayın ve 3 proje hangileri?</li>
+          <li>Önerdiğimiz 6 araştırma teması doğru mu?</li>
+          <li>Adı eksik 3 idari görev nedir? Mükerrer görünen kayıtlar?</li>
+          <li>CV'de olmayan kitap, ödül, patent, üyelik, editörlük var mı?</li>
+          <li>Haber/duyuru, davetli konuşma, medya bölümü istenir mi?</li>
+          <li>Öğrencilere yönelik bilgi (ofis saati, tez başvurusu) olacak mı?</li></ul>
+        <h4 class="h" style="margin-top:.8rem">Süreç</h4><ul class="check">
+          <li>Site yayına girdikten sonra içeriği kim, ne sıklıkla güncelleyecek?</li>
+          <li>Onay noktaları ve teslim tarihi (final takvimi ile uyumlu)?</li>
+          <li>Ziyaretçi analitiği istenir mi? (çerez/KVKK metni gerekir)</li></ul>
+      </div>
+
+      <div>
+        <div class="card"><h4 class="h">Talep edilecek materyaller</h4>
+          <h4 class="h" style="margin-top:.8rem">Fotoğraf</h4><ul class="check">
+            <li>Resmî portre: en az 2400 px uzun kenar, nötr arka plan, 4:5 ve 3:4 kırpmaya uygun</li>
+            <li>Yatay (16:9) ortam fotoğrafı: ofis/laboratuvar</li>
+            <li>Kullanım izni ve fotoğrafçı bilgisi; yoksa profesyonel çekim talebi</li></ul>
+          <h4 class="h" style="margin-top:.8rem">Logo ve kimlik</h4><ul class="check">
+            <li>Samsun Üniversitesi logosu (SVG) + varsa kurumsal kimlik kılavuzu</li>
+            <li>Proje ortakları/destekçi logoları (yalnız izinli olanlar)</li></ul>
+          <h4 class="h" style="margin-top:.8rem">CV ve yayınlar</h4><ul class="check">
+            <li>AVESİS'ten <b>Excel/BibTeX dışa aktarımı</b> (PDF değil)</li>
+            <li>DOI listesi; açık erişimle paylaşılabilecek PDF'ler</li>
+            <li>Güncel Word CV + İngilizce CV</li>
+            <li>Metriklerin güncel değeri ve tarihi</li></ul>
+          <h4 class="h" style="margin-top:.8rem">Metin</h4><ul class="check">
+            <li>Kısa biyografi (≈50 kelime) + uzun biyografi (≈200 kelime), TR/EN</li>
+            <li>Profil bağlantıları teyidi: ORCID, Scholar, Scopus, WoS, YÖKSİS, AVESİS</li>
+            <li>İletişim: ofis adresi, telefon (isteğe bağlı)</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h">Sunum akışı (≈25 dakika)</h3>
+    <ol class="steps">
+      <li><h4>Açılış (2 dk)</h4><p class="small">Projenin amacı tek cümle: “AVESİS veriyi listeler; bu site sizi anlatır.”</p></li>
+      <li><h4>Mevcut durum (3 dk)</h4><p class="small">CV envanteri ve sayılar; veri sorunlarını <em>çözüm önerisiyle</em> göster (eleştiri değil, özen).</p></li>
+      <li><h4>Kurumsal kimlik (2 dk)</h4><p class="small">Kurum sitesinin koddan alınmış renkleri; nasıl uyumlu kalıp ayrıştığımız.</p></li>
+      <li><h4>Bilgi mimarisi (3 dk)</h4><p class="small">Site haritası. “Bu yapıyı onaylıyor musunuz?” Tasarımdan bağımsız ilk karar.</p></li>
+      <li><h4>7 konsept turu (8 dk)</h4><p class="small">Her biri ≈1 dk, önce ne hissettirdiği, sonra nasıl göründüğü. Finalistleri telefonda da göster.</p></li>
+      <li><h4>Öneri (3 dk)</h4><p class="small">Üç finalist + hibrit önerisi; gerekçe her zaman probleme bağlı.</p></li>
+      <li><h4>Karar ve sorular (3 dk)</h4><p class="small">“Hangisini beğendiniz?” yerine “Ziyaretçi ilk 5 saniyede ne hissetmeli?” diye sorun. Hedef: 1 yön (en fazla 2).</p></li>
+      <li><h4>Sonraki adımlar (1 dk)</h4><p class="small">Materyal listesi + tarihler. Görüşme sonrası 24 saat içinde karar özetini e-postayla gönderip yazılı onay alın.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="end"><div class="wrap">
+  <p>Tüm kişisel ve akademik veriler Prof. Dr. Ertuğrul Çam'ın AVESİS kaynaklı CV'sinden alınmıştır; sayımlar elle yapılmış olup müşteriyle teyit edilmelidir. Kurumsal renkler samsun.edu.tr stil dosyasından 1 Aralık 2026'da okunmuştur. Önizlemeler tasarım konseptidir; Samsun Üniversitesi'nin resmî bir ürünü değildir.</p>
+</div></footer>
+
+<script>
+/* 80 makale kaydı — CV'deki sırayla [yıl, indeks]
+   S = SCI-Expanded, Sc = Scopus+TR Dizin, T = TR Dizin, H = diğer hakemli */
+const ARTICLES = [
+[2026,"S"],[2024,"T"],[2024,"T"],[2023,"T"],[2023,"T"],[2023,"S"],[2022,"S"],[2022,"T"],[2021,"T"],[2021,"S"],
+[2021,"Sc"],[2021,"T"],[2021,"Sc"],[2020,"T"],[2020,"T"],[2020,"T"],[2020,"Sc"],[2020,"Sc"],[2020,"T"],[2020,"T"],
+[2020,"S"],[2020,"S"],[2020,"H"],[2020,"Sc"],[2020,"Sc"],[2019,"T"],[2019,"Sc"],[2018,"T"],[2018,"T"],[2018,"T"],
+[2018,"H"],[2018,"T"],[2018,"S"],[2018,"S"],[2018,"Sc"],[2018,"H"],[2018,"H"],[2018,"S"],[2017,"T"],[2017,"H"],
+[2017,"H"],[2017,"T"],[2017,"T"],[2017,"H"],[2017,"T"],[2017,"S"],[2017,"S"],[2017,"T"],[2017,"S"],[2016,"S"],
+[2016,"S"],[2016,"H"],[2016,"S"],[2015,"T"],[2015,"T"],[2015,"H"],[2015,"S"],[2015,"Sc"],[2014,"H"],[2014,"H"],
+[2014,"H"],[2014,"H"],[2010,"H"],[2010,"H"],[2010,"H"],[2009,"H"],[2007,"S"],[2007,"S"],[2007,"S"],[2007,"S"],
+[2006,"Sc"],[2006,"S"],[2005,"S"],[2005,"S"],[2005,"S"],[2005,"S"],[2005,"S"],[2004,"H"],[2004,"T"],[2002,"H"]
+];
+/* Liste için örnek 12 başlık (CV'den birebir) */
+const SAMPLE = [
+ {y:2026,i:"S",t:"Energy Efficient Dynamic Driving Technique Modeling with Flower Pollination and Grey Wolf Optimization Algorithms in Urban Rail Transportation",j:"Journal of Intelligent and Fuzzy Systems"},
+ {y:2024,i:"T",t:"Application of Chaotic Maps to Economic Load Dispatch Problem",j:"Karadeniz Fen Bilimleri Dergisi"},
+ {y:2023,i:"S",t:"Risk-based Optimal Bidding and Operational Scheduling of a Virtual Power Plant Considering Battery Degradation Cost and Emission",j:"Advances in Electrical and Computer Engineering"},
+ {y:2023,i:"T",t:"Tri-Band Antenna and Rectifier Design for RF Energy Harvesting Applications",j:"Uluslararası Mühendislik Araştırma ve Geliştirme Dergisi"},
+ {y:2021,i:"S",t:"Energy efficiency in rail systems with coasting control method using GA and ABC optimizations",j:"Tehnicki Vjesnik"},
+ {y:2021,i:"Sc",t:"Optimal energy storage and PV capacity analysis for hybrid micro grids",j:"El-Cezeri Journal of Science and Engineering"},
+ {y:2018,i:"S",t:"Short-term fuzzy load forecasting model using genetic-fuzzy and ant colony-fuzzy knowledge base optimization",j:"Applied Sciences (Switzerland)"},
+ {y:2017,i:"S",t:"A new fuzzy logic proportional controller approach applied to individual pitch angle for wind turbine load mitigation",j:"Renewable Energy"},
+ {y:2017,i:"T",t:"Rüzgar ve Güneş Enerjisi Sistemlerinin Fizibilite Analizlerinin Web Tabanında Gerçekleştirilmesi",j:"Uluslararası Mühendislik Araştırma ve Geliştirme Dergisi"},
+ {y:2014,i:"H",t:"Rüzgar Enerjisi Potansiyel ve Ekonomik Analizinin Profilab_Expert Kullanılarak Gerçekleştirilmesi",j:"3e-Electrotech"},
+ {y:2007,i:"S",t:"Application of fuzzy logic for load frequency control of hydroelectrical power plants",j:"Energy Conversion and Management"},
+ {y:2005,i:"S",t:"A classification mechanism for determining average wind speed and power in several regions of Turkey using artificial neural networks",j:"Renewable Energy"}
+];
+const LABEL = {S:"SCI-E",Sc:"Scopus · TR Dizin",T:"TR Dizin",H:"Hakemli"};
+const YEARS = Array.from({length:25},(_,k)=>2002+k);
+
+/* Türkçe duyarsız arama: ı→i, ş→s, ğ→g … */
+const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
+
+function counts(filter){
+  const c = Object.fromEntries(YEARS.map(y=>[y,0]));
+  ARTICLES.forEach(([y,i])=>{ if(filter.has(i)) c[y]++; });
+  return c;
+}
+
+/* Mini çubuklar (konsept önizlemesi) */
+(function mini(){
+  const c = counts(new Set(["S","Sc","T","H"]));
+  const max = Math.max(...Object.values(c));
+  document.getElementById('miniBars').innerHTML =
+    YEARS.map(y=>`<i style="--v:${(c[y]/max*100).toFixed(1)}" title="${y}: ${c[y]}"></i>`).join('');
+})();
+
+/* Canlı demo */
+const demo = document.getElementById('demo');
+const chart = document.getElementById('chart');
+const list = document.getElementById('list');
+const rc = document.getElementById('rc');
+const q = document.getElementById('q');
+chart.style.setProperty('--n', YEARS.length);
+demo.querySelectorAll('[data-c]').forEach(el=>{
+  el.textContent = ARTICLES.filter(a=>a[1]===el.dataset.c).length;
+});
+
+function render(){
+  const active = new Set([...demo.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value));
+  const c = counts(active);
+  const all = counts(new Set(["S","Sc","T","H"]));
+  const max = Math.max(...Object.values(all));
+  chart.innerHTML = YEARS.map(y=>`<div style="--v:${(c[y]/max*100).toFixed(1)}" title="${y}: ${c[y]} makale"></div>`).join('');
+  const total = Object.values(c).reduce((a,b)=>a+b,0);
+  const term = norm(q.value.trim());
+  const shown = SAMPLE.filter(p=>active.has(p.i) && (!term || norm(p.t+' '+p.j).includes(term)));
+  rc.textContent = `${total} / 80 kayıt seçili indekslerde · örnek listede ${shown.length} sonuç`;
+  const draw = ()=>{ list.innerHTML = shown.length ? shown.map(p=>`<li><b>${p.t}</b><small>${p.j} · ${p.y} · </small><span class="tag">${LABEL[p.i]}</span></li>`).join('') : '<li><small>Sonuç yok. Filtreyi genişletin.</small></li>'; };
+  (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) ? document.startViewTransition(draw) : draw();
+}
+demo.addEventListener('change', render);
+q.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

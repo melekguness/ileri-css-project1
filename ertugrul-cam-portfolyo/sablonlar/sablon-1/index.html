@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prof. Dr. Ertuğrul Çam · Samsun Üniversitesi</title>
+  <meta name="description" content="Prof. Dr. Ertuğrul Çam — Samsun Üniversitesi Rektör Yardımcısı, Elektrik-Elektronik Mühendisliği. Yayınlar, projeler, tez danışmanlığı ve akademik özgeçmiş.">
+  <meta name="author" content="Prof. Dr. Ertuğrul Çam">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Samsun Üniversitesi">
+  <meta property="og:title" content="Prof. Dr. Ertuğrul Çam · Samsun Üniversitesi">
+  <meta property="og:description" content="Prof. Dr. Ertuğrul Çam — Samsun Üniversitesi Rektör Yardımcısı, Elektrik-Elektronik Mühendisliği. Yayınlar, projeler, tez danışmanlığı ve akademik özgeçmiş.">
+  <meta property="og:image" content="../../shared/img/portre-800.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#044074">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../shared/img/logo.png">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="sablon-1" id="top">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile oluşturulur. Tüm bilgileri görüntülemek için lütfen JavaScript’i etkinleştirin.</p></noscript>
+
+<div class="topbar" aria-label="Kurum bilgisi">
+  <div class="wrap topbar__in">
+    <span>Samsun Üniversitesi · Rektörlük</span>
+    <a href="mailto:ertugrul.cam@samsun.edu.tr">ertugrul.cam@samsun.edu.tr</a>
+  </div>
+</div>
+
+<header class="hdr" data-header>
+  <div class="wrap hdr__in">
+    <a class="brand" href="#top"><img class="brand__logo" src="../../shared/img/logo-128.png" alt="Samsun Üniversitesi logosu" width="334" height="339"><span class="brand__txt"><span class="brand__name">Prof. Dr. Ertuğrul Çam</span><span class="brand__sub">Samsun Üniversitesi Rektör Yardımcısı</span></span></a>
+    <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç/kapat"><span></span></button>
+    <nav id="menu" class="menu" aria-label="Ana menü" data-spy>
+      <a href="#profil">Hakkında</a>
+      <a href="#kariyer">Akademik Kariyer</a>
+      <a href="#yayinlar">Yayınlar</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#tezler">Tez Danışmanlığı</a>
+      <a href="#iletisim" class="menu__cta">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero__text">
+      <p class="eyebrow"><span data-bind="person.university"></span> · <span data-bind="person.faculty"></span></p>
+      <h1 class="hero__name"><span class="hero__title">Prof. Dr.</span> Ertuğrul Çam</h1>
+      <p class="hero__role">Rektör Yardımcısı</p>
+      <p class="hero__lead">Elektrik-Elektronik Mühendisliği Bölümü öğretim üyesi. Yenilenebilir enerji sistemleri, elektrik tesisleri ve güç sistemleri alanındaki çalışmalarıyla 2024 ve 2025 yıllarında Stanford Üniversitesi ve Elsevier tarafından yayımlanan “Dünyanın En Etkili %2 Bilim İnsanı” listesinde yer almıştır.</p>
+      <div class="hero__actions"><a class="btn btn--primary" href="#yayinlar">Yayınlar</a><a class="btn btn--ghost" href="#iletisim">İletişim</a></div>
+      
+    </div>
+    <figure class="hero__photo">
+      <picture><source type="image/webp" sizes="(max-width: 900px) 150px, 270px" srcset="../../shared/img/portre-480.webp 480w, ../../shared/img/portre-800.webp 800w, ../../shared/img/portre.webp 1312w"><img src="../../shared/img/portre-800.jpg" srcset="../../shared/img/portre-480.jpg 480w, ../../shared/img/portre-800.jpg 800w, ../../shared/img/portre.jpg 1312w" sizes="(max-width: 900px) 150px, 270px" alt="Prof. Dr. Ertuğrul Çam portresi" width="1312" height="1199" decoding="async" fetchpriority="high"></picture>
+    </figure>
+  </section>
+
+  <!-- METRİKLER -->
+  <section class="stats wrap" aria-label="Akademik göstergeler">
+    <dl class="stats__grid">
+      <div><dt>Atıf · Scopus</dt><dd data-bind="metrics.scopus.citations"></dd></div>
+      <div><dt>h-indeks · Scopus</dt><dd data-bind="metrics.scopus.hIndex"></dd></div>
+      <div><dt>Atıf · Web of Science</dt><dd data-bind="metrics.wos.citations"></dd></div>
+      <div><dt>Hakemli makale</dt><dd data-bind="count.articles"></dd></div>
+      <div><dt>Proje</dt><dd data-bind="count.projects"></dd></div>
+      <div><dt>Yönetilen tez</dt><dd data-bind="count.theses"></dd></div>
+    </dl>
+    <p class="stats__note">Kaynak: Scopus (<span data-bind="metrics.scopus.updated"></span>) · Web of Science (<span data-bind="metrics.wos.updated"></span>)</p>
+  </section>
+
+  <div class="layout wrap">
+    <aside class="toc" aria-label="Sayfa içeriği">
+      <details open>
+        <summary>İçindekiler</summary>
+        <nav data-spy>
+          <a href="#profil">Hakkında</a><a href="#oduller">Ödüller ve uluslararası deneyim</a><a href="#egitim">Eğitim</a>
+          <a href="#kariyer">Akademik kariyer</a><a href="#idari">İdari görevler</a><a href="#yayinlar">Yayınlar</a>
+          <a href="#projeler">Projeler</a><a href="#tezler">Tez danışmanlığı</a><a href="#ogretim">Dersler</a>
+          <a href="#editorluk">Editörlük</a><a href="#iletisim">İletişim</a>
+        </nav>
+      </details>
+      <button class="toc__print" type="button" data-print>Özgeçmişi yazdır</button>
+    </aside>
+
+    <div class="content">
+      <section id="profil" class="sec reveal">
+        <h2 class="sec__h">Hakkında</h2>
+        <div class="prose" data-render="bio"></div>
+        <dl class="facts">
+          <div><dt>Temel alan</dt><dd data-bind="person.basicField"></dd></div>
+          <div><dt>Bilim alanı</dt><dd data-bind="person.scienceField"></dd></div>
+          <div><dt>Anabilim dalı</dt><dd data-bind="person.division"></dd></div>
+          <div><dt>Araştırma alanları</dt><dd><ul class="inline-list" data-render="researchAreas"></ul></dd></div>
+          <div><dt>Yabancı dil</dt><dd data-bind="person.language"></dd></div>
+        </dl>
+      </section>
+
+      <section id="oduller" class="sec reveal">
+        <h2 class="sec__h">Ödüller ve uluslararası deneyim</h2>
+        <div class="cards3">
+          <ul data-render="awards"></ul>
+          <ul data-render="international"></ul>
+        </div>
+      </section>
+
+      <section id="egitim" class="sec reveal">
+        <h2 class="sec__h">Eğitim</h2>
+        <ol data-render="education"></ol>
+      </section>
+
+      <section id="kariyer" class="sec reveal">
+        <h2 class="sec__h">Akademik kariyer</h2>
+        <ol data-render="ranks"></ol>
+      </section>
+
+      <section id="idari" class="sec reveal">
+        <h2 class="sec__h">İdari görevler <small data-bind="count.admin"></small></h2>
+        <ol data-render="admin"></ol>
+      </section>
+
+      <section id="yayinlar" class="sec">
+        <h2 class="sec__h">Yayınlar <small data-bind="count.allPubs"></small></h2>
+        <p class="sec__intro"><b data-bind="count.intl"></b> uluslararası ve <b data-bind="count.natl"></b> ulusal hakemli dergi makalesi, <b data-bind="count.conf"></b> bildiri ve <b data-bind="count.book"></b> kitap bölümü. Başlık, dergi veya ortak yazar adına göre arama yapabilirsiniz.</p>
+        <div data-render="archive" data-page="10"></div>
+      </section>
+
+      <section id="projeler" class="sec">
+        <h2 class="sec__h">Projeler <small data-bind="count.projects"></small></h2>
+        <div data-render="projects" data-filter="true"></div>
+      </section>
+
+      <section id="tezler" class="sec">
+        <h2 class="sec__h">Tez danışmanlığı <small data-bind="count.theses"></small></h2>
+        <div data-render="theses" data-filter="true"></div>
+      </section>
+
+      <section id="ogretim" class="sec reveal">
+        <h2 class="sec__h">Dersler</h2>
+        <div data-render="courses"></div>
+      </section>
+
+      <section id="editorluk" class="sec reveal">
+        <h2 class="sec__h">Editörlük <small data-bind="count.editorships"></small></h2>
+        <div data-render="editorships"></div>
+      </section>
+
+      <section id="iletisim" class="sec reveal">
+        <h2 class="sec__h">İletişim</h2>
+        <div class="contact">
+          <dl class="contact__list">
+            <div><dt>E-posta</dt><dd><a href="mailto:ertugrul.cam@samsun.edu.tr" data-bind="person.email"></a></dd></div>
+            <div><dt>Görev</dt><dd>Rektör Yardımcısı, Samsun Üniversitesi Rektörlüğü</dd></div>
+            <div><dt>Akademik birim</dt><dd><span data-bind="person.faculty"></span><br><span data-bind="person.department"></span>, <span data-bind="person.division"></span></dd></div>
+          </dl>
+        </div>
+        <h3 class="sub-h">Akademik profiller</h3>
+        <ul class="profiles" data-render="profiles" data-keys="orcid,scholar,scopus,yok,avesis"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer data-render="siteFooter" data-links="#profil:Hakkında,#kariyer:Akademik Kariyer,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tez Danışmanlığı,#ogretim:Dersler"></footer>
+
+<script src="../../shared/data/cv.js"></script>
+<script src="../../shared/js/core.js"></script>
+<script>
+  /* Dar ekranda içindekiler kapalı başlar: içerik hemen görünür */
+  if (matchMedia("(max-width: 900px)").matches) document.querySelector(".toc details")?.removeAttribute("open");
+</script>
+</body>
+</html>
